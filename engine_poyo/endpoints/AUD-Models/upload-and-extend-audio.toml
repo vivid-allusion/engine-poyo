@@ -1,0 +1,108 @@
+id = "upload-and-extend-audio"
+label = "Suno Upload and Extend Audio"
+category = "AUD"
+platform = "poyo"
+endpoint = "upload-and-extend-audio"
+description = "Suno carries his own song on from a chosen second in the same style; two songs per task."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "optional"
+image_url_param = "upload_url"
+required_slots = ["upload_url"]
+slots = ["upload_url"]
+
+[params.mv]
+label = "Model version"
+type = "select"
+required = true
+default = "V5_5"
+options = [
+  { value = "V4", label = "V4" },
+  { value = "V4_5", label = "V4_5" },
+  { value = "V4_5ALL", label = "V4_5ALL" },
+  { value = "V4_5PLUS", label = "V4_5PLUS" },
+  { value = "V5", label = "V5" },
+  { value = "V5_5", label = "V5_5" },
+  { value = "V6", label = "V6" },
+  { value = "V6_MINI", label = "V6_MINI" },
+  { value = "V6_WILD", label = "V6_WILD" },
+]
+note = "Suno model version."
+
+[params.style]
+required = true
+label = "Style"
+type = "text"
+note = "Genre, mood or artistic direction. Up to 200 characters on V4, 1000 on the others."
+
+[params.title]
+required = true
+label = "Title"
+type = "text"
+note = "Track title, up to 80 characters; the shot's name unless one is set."
+
+[params.continue_at]
+required = true
+label = "Continue at"
+type = "number"
+min = 0
+note = "Second of his song the extension starts from; more than 0 and less than the song's length."
+
+[params.instrumental]
+label = "Instrumental"
+type = "boolean"
+default = true
+note = "When true, no vocals."
+
+[params.negative_tags]
+label = "Negative tags"
+type = "text"
+note = "Styles or characteristics to exclude."
+
+[params.vocal_gender]
+label = "Vocal gender"
+type = "select"
+options = [
+  { value = "m", label = "m" },
+  { value = "f", label = "f" },
+]
+note = "Preferred vocal gender. Not guaranteed."
+
+[params.style_weight]
+label = "Style weight"
+type = "number"
+min = 0
+max = 1
+note = "How strongly the style is followed, 0-1."
+
+[params.weirdness_constraint]
+label = "Weirdness"
+type = "number"
+min = 0
+max = 1
+note = "Experimental creativity, 0-1."
+
+[params.audio_weight]
+label = "Audio weight"
+type = "number"
+min = 0
+max = 1
+note = "Weight of audio characteristics, 0-1."
+
+[params.persona_id]
+label = "Persona ID"
+type = "text"
+note = "Persona to apply. V5, V5_5, V6, V6_MINI or V6_WILD only."
+
+[params.persona_model]
+label = "Persona model"
+type = "select"
+options = [
+  { value = "style_persona", label = "style_persona" },
+  { value = "voice_persona", label = "voice_persona" },
+]
+note = "Persona type; requires persona_id."

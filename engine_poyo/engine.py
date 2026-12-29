@@ -45,7 +45,7 @@ STATUS_PATH = "api/generate/status/{id}"
 MUSIC_DETAIL_PATH = "api/generate/detail/music?task_id={id}"
 SUBTITLE_MODELS = frozenset({"seed-audio-1.5-video-translation"})
 #: Suno tasks are not on the status page, only on Query Music Detail.
-MUSIC_MODELS = frozenset({"generate-music", "generate-sounds", "upload-and-cover-audio", "add-vocals", "generate-mashup", "add-instrumental"})
+MUSIC_MODELS = frozenset({"generate-music", "generate-sounds", "upload-and-cover-audio", "add-vocals", "generate-mashup", "add-instrumental", "upload-and-extend-audio"})
 
 
 class Engine:
