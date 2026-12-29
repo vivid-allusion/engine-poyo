@@ -142,9 +142,9 @@ def save_results(
             continue
         suffix = "" if len(urls) == 1 else f"_{index}"
         base = output_name(stem, idx, suffix)
-        ext = ext or sniff_extension(data, media_type, output_format)
-        staged = dest_dir / f".{base}{ext}.part"
-        final = dest_dir / f"{base}{ext}"
+        file_ext = ext or sniff_extension(data, media_type, output_format)
+        staged = dest_dir / f".{base}{file_ext}.part"
+        final = dest_dir / f"{base}{file_ext}"
         with open(staged, "wb") as handle:
             handle.write(data)
             handle.flush()
