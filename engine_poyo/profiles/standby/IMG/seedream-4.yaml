@@ -1,0 +1,11 @@
+platform: poyo
+media_type: image
+endpoint: seedream-4
+description: Seedream 4
+parameters:
+  size: "1:1"
+  resolution: "2K"
+  n: 1
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls

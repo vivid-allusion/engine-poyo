@@ -137,5 +137,5 @@ def test_a_refused_submit_is_not_resent(poyo, tmp_path, answer):
 
 def test_every_entry_is_a_poyo_model():
     catalog = load_catalog()
-    assert len(catalog) >= 11
+    assert len(catalog) >= 37
     assert all(spec.known and "/" not in spec.id for spec in catalog.specs())
