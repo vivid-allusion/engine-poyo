@@ -1,0 +1,46 @@
+id = "runway-gen-4-5"
+label = "Runway Gen-4.5"
+category = "VID"
+platform = "poyo"
+endpoint = "runway-gen-4.5"
+description = "Runway Gen-4.5 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = 5
+options = [
+  { value = 5, label = "5" },
+  { value = 10, label = "10" },
+]
+note = "Output duration in seconds."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "1:1", label = "1:1" },
+  { value = "21:9", label = "21:9" },
+]
+note = "Aspect ratio."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+note = "Optional integer seed."

@@ -1,0 +1,9 @@
+platform: poyo
+media_type: video
+endpoint: wan2.2-text-to-video-fast
+description: Wan 2.2 Text to Video Fast
+parameters:
+  aspect_ratio: "16:9"
+  resolution: "720p"
+prompt_prefix: ""
+prompt_suffix: ""

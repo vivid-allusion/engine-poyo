@@ -1,0 +1,16 @@
+platform: poyo
+media_type: video
+endpoint: muse-video-2
+description: Muse Video 2
+parameters:
+  duration: 5
+  resolution: "720p"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - reference_image_urls
+  - reference_audio_urls
+  - reference_video_urls
+  - video_url
+duration_param_name: duration

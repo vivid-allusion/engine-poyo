@@ -1,0 +1,14 @@
+platform: poyo
+media_type: video
+endpoint: midjourney-video
+description: Midjourney Video
+parameters:
+  resolution: "480p"
+  motion: "low"
+  batch_size: 1
+  enable_safety_checker: true
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - end_image_url

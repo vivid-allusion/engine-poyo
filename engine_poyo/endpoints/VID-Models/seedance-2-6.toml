@@ -1,0 +1,60 @@
+id = "seedance-2-6"
+label = "Seedance 2.6"
+category = "VID"
+platform = "poyo"
+endpoint = "seedance-2.6"
+description = "Seedance 2.6 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["reference_image_urls", "reference_video_urls", "reference_audio_urls"]
+media_lists = ["image_urls", "reference_image_urls", "reference_video_urls", "reference_audio_urls"]
+media_max = { image_urls = 2, reference_image_urls = 30, reference_video_urls = 10, reference_audio_urls = 10 }
+duration_param_name = "duration"
+
+[params.generate_audio]
+label = "Generate audio"
+type = "boolean"
+default = true
+note = "Whether to generate an audio track."
+
+[params.resolution]
+required = true
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+note = "Output resolution."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "21:9", label = "21:9" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Output aspect ratio. Use auto when image_urls is given."
+
+[params.duration]
+required = true
+label = "Duration"
+type = "integer"
+default = 5
+min = 4
+max = 30
+note = "Video duration in seconds, from 4 to 30."

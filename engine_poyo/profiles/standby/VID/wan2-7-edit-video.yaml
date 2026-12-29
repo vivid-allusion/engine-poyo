@@ -1,0 +1,14 @@
+platform: poyo
+media_type: video
+endpoint: wan2.7-edit-video
+description: Wan 2.7 Edit Video
+parameters:
+  aspect_ratio: "16:9"
+  resolution: "720p"
+  enable_safety_checker: true
+prompt_prefix: ""
+prompt_suffix: ""
+slots:
+  - reference_image_url
+  - video_url
+duration_param_name: duration

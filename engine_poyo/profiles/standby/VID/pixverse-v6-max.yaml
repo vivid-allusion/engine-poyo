@@ -1,0 +1,12 @@
+platform: poyo
+media_type: video
+endpoint: pixverse-v6-max
+description: PixVerse V6 Max
+parameters:
+  duration: 5
+  resolution: "540p"
+  audio: false
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+duration_param_name: duration

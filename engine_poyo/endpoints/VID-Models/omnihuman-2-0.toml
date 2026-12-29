@@ -1,0 +1,19 @@
+id = "omnihuman-2-0"
+label = "OmniHuman 2.0"
+category = "VID"
+platform = "poyo"
+endpoint = "omnihuman-2.0"
+description = "OmniHuman 2.0 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+slots = ["audio_url"]
+required_slots = ["audio_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+media_min = { image_urls = 1 }

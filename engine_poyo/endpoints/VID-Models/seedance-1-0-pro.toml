@@ -1,0 +1,35 @@
+id = "seedance-1-0-pro"
+label = "Seedance 1.0 Pro"
+category = "VID"
+platform = "poyo"
+endpoint = "seedance-1.0-pro"
+description = "Seedance 1.0 Pro through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+duration_param_name = "duration"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+note = "Output video resolution."
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 5, label = "5" },
+  { value = 10, label = "10" },
+]
+note = "Video duration in seconds."

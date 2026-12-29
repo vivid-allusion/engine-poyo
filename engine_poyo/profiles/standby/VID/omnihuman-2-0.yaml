@@ -1,0 +1,10 @@
+platform: poyo
+media_type: video
+endpoint: omnihuman-2.0
+description: OmniHuman 2.0
+parameters: {}
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - audio_url

@@ -1,0 +1,9 @@
+platform: poyo
+media_type: video
+endpoint: wan2.2-image-to-video-fast
+description: Wan 2.2 Image to Video Fast
+parameters:
+  resolution: "480p"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls

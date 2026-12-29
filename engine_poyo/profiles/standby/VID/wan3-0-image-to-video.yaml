@@ -1,0 +1,14 @@
+platform: poyo
+media_type: video
+endpoint: wan3.0-image-to-video
+description: Wan 3.0 Image to Video
+parameters:
+  resolution: "720p"
+  aspect_ratio: "adaptive"
+  duration: 5
+  audio: true
+  enable_safety_checker: true
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+duration_param_name: duration

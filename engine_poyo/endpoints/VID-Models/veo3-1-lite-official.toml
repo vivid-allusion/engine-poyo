@@ -1,0 +1,54 @@
+id = "veo3-1-lite-official"
+label = "Veo 3.1 Lite Official"
+category = "VID"
+platform = "poyo"
+endpoint = "veo3.1-lite-official"
+description = "Veo 3.1 Lite Official through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_max = { image_urls = 2 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 4, label = "4" },
+  { value = 6, label = "6" },
+  { value = 8, label = "8" },
+]
+note = "Duration in seconds. Reference and first/last-frame modes of the lite model take 8 only."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Video aspect ratio. auto only with image input."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+note = "Output resolution."
+
+[params.sound]
+label = "Sound"
+type = "boolean"
+default = true
+note = "Whether to generate audio."

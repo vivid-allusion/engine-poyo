@@ -1,0 +1,66 @@
+id = "wan2-7-image-to-video"
+label = "Wan 2.7 Image to Video"
+category = "VID"
+platform = "poyo"
+endpoint = "wan2.7-image-to-video"
+description = "Wan 2.7 Image to Video through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+slots = ["video_url", "audio_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 2 }
+duration_param_name = "duration"
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+]
+note = "Output aspect ratio."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+note = "Output resolution."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 2
+max = 15
+note = "Video duration in seconds, from 2 to 15."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647
+note = "Random seed for reproducibility."
+
+[params.enable_safety_checker]
+label = "Enable safety checker"
+type = "boolean"
+default = true
+note = "Enable content safety checking."
+
+[params.multi_shots]
+label = "Multi shots"
+type = "boolean"
+note = "Optional multi-shot control."

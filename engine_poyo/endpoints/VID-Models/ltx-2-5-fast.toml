@@ -1,0 +1,85 @@
+id = "ltx-2-5-fast"
+label = "LTX 2.5 Fast"
+category = "VID"
+platform = "poyo"
+endpoint = "ltx-2.5-fast"
+description = "LTX 2.5 Fast through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["audio_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 2 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 6, label = "6" },
+  { value = 8, label = "8" },
+  { value = 10, label = "10" },
+  { value = 12, label = "12" },
+  { value = 14, label = "14" },
+  { value = 16, label = "16" },
+  { value = 18, label = "18" },
+  { value = 20, label = "20" },
+]
+note = "Output duration in seconds; at most 10 at 1440p, 4k or 48/50 fps."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "1440p", label = "1440p" },
+  { value = "4k", label = "4k" },
+]
+note = "Output resolution."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Output aspect ratio."
+
+[params.fps]
+label = "Fps"
+type = "select"
+options = [
+  { value = 24, label = "24" },
+  { value = 25, label = "25" },
+  { value = 48, label = "48" },
+  { value = 50, label = "50" },
+]
+note = "Frames per second."
+
+[params.generate_audio]
+label = "Generate audio"
+type = "boolean"
+note = "Generate a native audio track."
+
+[params.camera_motion]
+label = "Camera motion"
+type = "select"
+options = [
+  { value = "dolly_in", label = "dolly_in" },
+  { value = "dolly_out", label = "dolly_out" },
+  { value = "dolly_left", label = "dolly_left" },
+  { value = "dolly_right", label = "dolly_right" },
+  { value = "jib_up", label = "jib_up" },
+  { value = "jib_down", label = "jib_down" },
+  { value = "static", label = "static" },
+  { value = "focus_shift", label = "focus_shift" },
+]
+note = "Optional camera motion."

@@ -1,0 +1,11 @@
+platform: poyo
+media_type: video
+endpoint: sync-lipsync-3
+description: Sync Lipsync 3
+parameters: {}
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - video_url
+  - audio_url

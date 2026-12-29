@@ -1,0 +1,30 @@
+id = "sync-lipsync-3"
+label = "Sync Lipsync 3"
+category = "VID"
+platform = "poyo"
+endpoint = "sync-lipsync-3"
+description = "Sync Lipsync 3 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "none"
+image_url_param = "image_urls"
+slots = ["video_url", "audio_url"]
+required_slots = ["audio_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+
+[params.sync_mode]
+label = "Sync mode"
+type = "select"
+options = [
+  { value = "cut_off", label = "cut_off" },
+  { value = "loop", label = "loop" },
+  { value = "bounce", label = "bounce" },
+  { value = "silence", label = "silence" },
+  { value = "remap", label = "remap" },
+]
+note = "Video lip sync mode only: how to handle a length difference between video and audio."

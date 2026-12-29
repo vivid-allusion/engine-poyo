@@ -1,0 +1,50 @@
+id = "omni-flash"
+label = "Omni Flash"
+category = "VID"
+platform = "poyo"
+endpoint = "omni-flash"
+description = "Omni Flash through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["video_urls"]
+media_lists = ["image_urls", "video_urls"]
+media_max = { image_urls = 3, video_urls = 1 }
+duration_param_name = "duration"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+note = "Output resolution."
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 4, label = "4" },
+  { value = 6, label = "6" },
+  { value = 8, label = "8" },
+  { value = 10, label = "10" },
+]
+note = "Output duration in seconds. Omit when a video is given."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Output aspect ratio."

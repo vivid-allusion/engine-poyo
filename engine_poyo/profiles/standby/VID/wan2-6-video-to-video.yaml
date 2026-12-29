@@ -1,0 +1,9 @@
+platform: poyo
+media_type: video
+endpoint: wan2.6-video-to-video
+description: Wan 2.6 Video to Video
+parameters: {}
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: video_urls
+duration_param_name: duration

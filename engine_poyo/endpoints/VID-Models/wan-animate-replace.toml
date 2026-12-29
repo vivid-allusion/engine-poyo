@@ -1,0 +1,30 @@
+id = "wan-animate-replace"
+label = "Wan Animate Replace"
+category = "VID"
+platform = "poyo"
+endpoint = "wan-animate-replace"
+description = "Wan Animate Replace through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "none"
+image_url_param = "image_urls"
+slots = ["video_url"]
+required_slots = ["video_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+media_min = { image_urls = 1 }
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "480p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "580p", label = "580p" },
+  { value = "720p", label = "720p" },
+]
+note = "Output video resolution."

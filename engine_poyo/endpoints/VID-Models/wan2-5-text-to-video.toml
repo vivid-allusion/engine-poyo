@@ -1,0 +1,54 @@
+id = "wan2-5-text-to-video"
+label = "Wan 2.5 Text to Video"
+category = "VID"
+platform = "poyo"
+endpoint = "wan2.5-text-to-video"
+description = "Wan 2.5 Text to Video through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+duration_param_name = "duration"
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "832*480", label = "832*480" },
+  { value = "480*832", label = "480*832" },
+  { value = "1280*720", label = "1280*720" },
+  { value = "720*1280", label = "720*1280" },
+  { value = "1920*1080", label = "1920*1080" },
+  { value = "1080*1920", label = "1080*1920" },
+]
+note = "Output size preset."
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = 5
+options = [
+  { value = 5, label = "5" },
+  { value = 10, label = "10" },
+]
+note = "Video duration in seconds."
+
+[params.audio]
+label = "Audio"
+type = "text"
+note = "Optional audio setting string."
+
+[params.negative_prompt]
+label = "Negative prompt"
+type = "text"
+note = "Optional negative prompt."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647
+note = "Random seed for reproducibility."

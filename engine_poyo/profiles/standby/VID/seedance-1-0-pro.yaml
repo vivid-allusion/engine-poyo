@@ -1,0 +1,9 @@
+platform: poyo
+media_type: video
+endpoint: seedance-1.0-pro
+description: Seedance 1.0 Pro
+parameters: {}
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+duration_param_name: duration

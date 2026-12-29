@@ -1,0 +1,11 @@
+platform: poyo
+media_type: video
+endpoint: wan-animate-replace
+description: Wan Animate Replace
+parameters:
+  resolution: "480p"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - video_url

@@ -1,0 +1,16 @@
+platform: poyo
+media_type: video
+endpoint: pixverse-v7
+description: PixVerse V7
+parameters:
+  duration: 5
+  resolution: "720p"
+  generate_audio: false
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - reference_image_urls
+  - reference_video_urls
+  - reference_audio_urls
+duration_param_name: duration

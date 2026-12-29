@@ -1,0 +1,13 @@
+platform: poyo
+media_type: video
+endpoint: wan2.7-text-to-video
+description: Wan 2.7 Text to Video
+parameters:
+  aspect_ratio: "16:9"
+  resolution: "720p"
+  enable_safety_checker: true
+prompt_prefix: ""
+prompt_suffix: ""
+slots:
+  - audio_url
+duration_param_name: duration

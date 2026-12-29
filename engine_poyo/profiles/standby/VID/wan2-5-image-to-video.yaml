@@ -1,0 +1,11 @@
+platform: poyo
+media_type: video
+endpoint: wan2.5-image-to-video
+description: Wan 2.5 Image to Video
+parameters:
+  resolution: "720p"
+  duration: 5
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+duration_param_name: duration

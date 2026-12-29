@@ -1,0 +1,14 @@
+platform: poyo
+media_type: video
+endpoint: wan2.7-reference-to-video
+description: Wan 2.7 Reference to Video
+parameters:
+  aspect_ratio: "16:9"
+  resolution: "720p"
+  enable_safety_checker: true
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: reference_image_urls
+slots:
+  - reference_video_urls
+duration_param_name: duration

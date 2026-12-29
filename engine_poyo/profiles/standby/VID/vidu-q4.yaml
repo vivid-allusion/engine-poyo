@@ -1,0 +1,15 @@
+platform: poyo
+media_type: video
+endpoint: vidu-q4
+description: Vidu Q4
+parameters:
+  duration: 5
+  resolution: "720p"
+  enable_safety_checker: true
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - reference_image_urls
+  - reference_audio_urls
+duration_param_name: duration

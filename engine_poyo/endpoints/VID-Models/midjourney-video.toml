@@ -1,0 +1,66 @@
+id = "midjourney-video"
+label = "Midjourney Video"
+category = "VID"
+platform = "poyo"
+endpoint = "midjourney-video"
+description = "Midjourney Video through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+slots = ["end_image_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+
+[params.task_id]
+label = "Task id"
+type = "text"
+note = "Parent task mode: PoYo task ID of a completed 4-image Midjourney task from the last 72 hours. Pair with index."
+
+[params.index]
+label = "Index"
+type = "integer"
+min = 1
+max = 4
+note = "Parent task mode: which of the 4 images to animate."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "480p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+]
+note = "Output resolution."
+
+[params.motion]
+label = "Motion"
+type = "select"
+default = "low"
+options = [
+  { value = "low", label = "low" },
+  { value = "high", label = "high" },
+]
+note = "Motion intensity."
+
+[params.batch_size]
+label = "Batch size"
+type = "select"
+default = 1
+options = [
+  { value = 1, label = "1" },
+  { value = 2, label = "2" },
+  { value = 4, label = "4" },
+]
+note = "Number of roughly 5-second clips per request."
+
+[params.enable_safety_checker]
+label = "Enable safety checker"
+type = "boolean"
+default = true
+note = "Enable content safety checking."

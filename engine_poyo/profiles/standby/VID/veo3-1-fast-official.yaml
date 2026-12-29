@@ -1,0 +1,11 @@
+platform: poyo
+media_type: video
+endpoint: veo3.1-fast-official
+description: Veo 3.1 Fast Official
+parameters:
+  resolution: "720p"
+  sound: true
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+duration_param_name: duration

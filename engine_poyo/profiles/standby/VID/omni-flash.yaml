@@ -1,0 +1,13 @@
+platform: poyo
+media_type: video
+endpoint: omni-flash
+description: Omni Flash
+parameters:
+  resolution: "720p"
+  aspect_ratio: "16:9"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - video_urls
+duration_param_name: duration

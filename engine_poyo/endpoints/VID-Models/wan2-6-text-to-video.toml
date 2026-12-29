@@ -1,0 +1,38 @@
+id = "wan2-6-text-to-video"
+label = "Wan 2.6 Text to Video"
+category = "VID"
+platform = "poyo"
+endpoint = "wan2.6-text-to-video"
+description = "Wan 2.6 Text to Video through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 5, label = "5" },
+  { value = 10, label = "10" },
+  { value = 15, label = "15" },
+]
+note = "Video duration in seconds."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+note = "Output video resolution."
+
+[params.multi_shots]
+label = "Multi shots"
+type = "boolean"
+note = "Multi-shot composition; a single continuous shot when false."

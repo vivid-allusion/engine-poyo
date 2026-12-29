@@ -1,0 +1,34 @@
+id = "wan2-2-image-to-video-fast"
+label = "Wan 2.2 Image to Video Fast"
+category = "VID"
+platform = "poyo"
+endpoint = "wan2.2-image-to-video-fast"
+description = "Wan 2.2 Image to Video Fast through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_max = { image_urls = 2 }
+media_min = { image_urls = 1 }
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "480p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+]
+note = "Output resolution."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647
+note = "Random seed for reproducibility."

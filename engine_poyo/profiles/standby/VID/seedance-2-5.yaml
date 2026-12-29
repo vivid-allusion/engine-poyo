@@ -1,0 +1,15 @@
+platform: poyo
+media_type: video
+endpoint: seedance-2.5
+description: Seedance 2.5
+parameters:
+  resolution: "720p"
+  duration: 5
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - reference_image_urls
+  - reference_video_urls
+  - reference_audio_urls
+duration_param_name: duration

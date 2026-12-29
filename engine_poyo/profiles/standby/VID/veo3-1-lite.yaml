@@ -1,0 +1,9 @@
+platform: poyo
+media_type: video
+endpoint: veo3.1-lite
+description: Veo 3.1 Lite
+parameters:
+  resolution: "720p"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,9 @@
+platform: poyo
+media_type: video
+endpoint: wan2.5-text-to-video
+description: Wan 2.5 Text to Video
+parameters:
+  duration: 5
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

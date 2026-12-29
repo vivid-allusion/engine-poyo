@@ -1,0 +1,11 @@
+platform: poyo
+media_type: video
+endpoint: ltx-2.5-pro
+description: LTX 2.5 Pro
+parameters: {}
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+slots:
+  - audio_url
+duration_param_name: duration

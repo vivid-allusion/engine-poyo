@@ -1,0 +1,69 @@
+id = "wan3-0-image-to-video"
+label = "Wan 3.0 Image to Video"
+category = "VID"
+platform = "poyo"
+endpoint = "wan3.0-image-to-video"
+description = "Wan 3.0 Image to Video through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_max = { image_urls = 2 }
+duration_param_name = "duration"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+note = "Output resolution."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "adaptive"
+options = [
+  { value = "adaptive", label = "adaptive" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Output aspect ratio."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 2
+max = 30
+note = "Generated video duration in seconds."
+
+[params.audio]
+label = "Audio"
+type = "boolean"
+default = true
+note = "Whether to generate an output audio track."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647
+note = "Random seed for reproducibility."
+
+[params.enable_safety_checker]
+label = "Enable safety checker"
+type = "boolean"
+default = true
+note = "Enable content safety checking."
