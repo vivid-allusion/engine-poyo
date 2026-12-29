@@ -100,6 +100,8 @@ def build_input(
     group_params(payload, spec)
     if spec.declares("title") and payload.get("custom_mode", True) is not False and "title" not in payload:
         payload["title"] = item.path.stem[:80]
+    if spec.model == "extend-music":
+        _shape_extend_music(payload, spec)
     for key, param in spec.params.items():
         if isinstance(param, dict) and param.get("required") and key not in payload:
             if "default" not in param:
@@ -121,6 +123,17 @@ def _shape_minimax(payload: dict) -> None:
         payload.pop("lyrics_optimizer", None)
     elif "lyrics" not in payload:
         payload["lyrics_optimizer"] = True
+
+
+def _shape_extend_music(payload: dict, spec: EndpointSpec) -> None:
+    """Simple mode keeps the song's own settings, so PoYo takes only the song, the version and the flag."""
+    if is_unset(payload.get("audio_id")):
+        raise EngineError(f"{spec.model}: the song id (audio_id) is missing")
+    if payload.get("default_param_flag", True) is False:
+        for key in set(payload) - {"audio_id", "mv", "default_param_flag"}:
+            del payload[key]
+    elif payload.get("instrumental") is True:
+        payload.pop(spec.prompt_param, None)
 
 
 def _add_speakers(payload: dict, spec: EndpointSpec, second_voice: Any) -> None:
