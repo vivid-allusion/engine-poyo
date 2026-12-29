@@ -194,6 +194,11 @@ def shape_media(key: str, urls: list[str], spec: EndpointSpec) -> str | list[str
     if not urls:
         return []
     if spec.array_media(key):
+        if spec.media_limit and len(urls) > spec.media_limit:
+            raise EngineError(
+                f"{spec.model} takes {spec.media_limit} picture(s) in '{key}' but {len(urls)} were "
+                f"provided — fix the markdown: {urls}"
+            )
         return list(urls)
     if len(urls) > 1:
         raise EngineError(

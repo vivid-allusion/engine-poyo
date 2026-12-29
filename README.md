@@ -29,6 +29,7 @@ PoYo's docs (`api-manual/<series>/<page>.json`).
 | `midjourney-zoom` | IMG | none |
 | `midjourney-pan` | IMG | none |
 | `midjourney-remix` | IMG | none |
+| `midjourney-describe` | LLM | none |
 | `elevenlabs-v3-tts` | AUD | `text` |
 | `elevenlabs-music` | AUD | `text` |
 

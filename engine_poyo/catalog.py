@@ -89,6 +89,7 @@ class EndpointSpec:
     slots: tuple[str, ...] = ()
     required_slots: tuple[str, ...] = ()
     media_lists: tuple[str, ...] = ()
+    media_limit: int = 0
     duration_param_name: str = "duration_seconds"
     prompt_mode: str = "required"
     prompt_param: str = PROMPT_KEY
@@ -246,6 +247,7 @@ def _read_spec(path: Path, category: str) -> EndpointSpec | None:
         slots=tuple(str(s) for s in general.get("slots") or ()),
         required_slots=tuple(str(s) for s in general.get("required_slots") or ()),
         media_lists=tuple(str(s) for s in general.get("media_lists") or ()),
+        media_limit=int(general.get("media_limit") or 0),
         duration_param_name=str(general.get("duration_param_name") or "duration_seconds"),
         prompt_mode=str(general.get("prompt") or "required"),
         prompt_param=str(general.get("prompt_param") or PROMPT_KEY),

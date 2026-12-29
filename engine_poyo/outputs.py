@@ -81,6 +81,32 @@ def output_name(stem: str, idx: int, suffix: str = "") -> str:
     return f"{timestamp}-{stem}-{idx}{suffix}"
 
 
+def save_texts(
+    dest_dir: Path,
+    texts: list[str],
+    stem: str,
+    idx: int,
+    *,
+    on_saved: Callable[[Path], None] | None = None,
+) -> list[Path]:
+    """Write each text result as a UTF-8 ``.txt`` file, the same atomic way."""
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    saved: list[Path] = []
+    for index, text in enumerate(texts):
+        base = output_name(stem, idx, "" if len(texts) == 1 else f"_{index}")
+        staged = dest_dir / f".{base}.txt.part"
+        final = dest_dir / f"{base}.txt"
+        with open(staged, "w", encoding="utf-8") as handle:
+            handle.write(text)
+            handle.flush()
+            os.fsync(handle.fileno())
+        staged.replace(final)
+        if on_saved:
+            on_saved(final)
+        saved.append(final)
+    return saved
+
+
 def save_results(
     client,
     dest_dir: Path,

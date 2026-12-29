@@ -1,0 +1,23 @@
+id = "midjourney-describe"
+label = "Midjourney Describe"
+category = "LLM"
+platform = "poyo"
+endpoint = "midjourney-describe"
+description = "Midjourney Describe of one picture through PoYo. Each run returns the description as a text file."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "text"
+prompt = "none"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_limit = 1
+required_slots = ["image_urls"]
+
+[params.enable_safety_checker]
+label = "Enable_safety_checker"
+type = "boolean"
+default = true
+note = "Optional safety checker switch. Defaults to true when omitted."

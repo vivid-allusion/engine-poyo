@@ -84,3 +84,12 @@ def output_urls(data: dict) -> list[str]:
         if isinstance(f, dict) and f.get("file_url") and f.get("file_type") != "other"
         and (f.get("data") or {}).get("type") != "grid"
     ]
+
+
+def output_texts(data: dict) -> list[str]:
+    """The finished task's text entries (a description comes as text, not a file)."""
+    return [
+        str(f["data"]["text"])
+        for f in data.get("files") or []
+        if isinstance(f, dict) and f.get("file_type") == "text" and isinstance((f.get("data") or {}).get("text"), str)
+    ]

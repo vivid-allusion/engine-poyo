@@ -136,6 +136,13 @@ class Engine:
             saved = self._save_results(
                 urls, media_type, stem, index, prefix, current, total, rel_dir
             )
+            saved += outputs.save_texts(
+                self._output_dir / rel_dir if rel_dir else self._output_dir,
+                tasks.output_texts(record), stem, index,
+                on_saved=lambda dest: self._emit(
+                    f"{prefix} 💾 Saved: {dest.name}", current=current, total=total, saved_path=dest
+                ),
+            )
             if not saved:
                 return [
                     self._error(
