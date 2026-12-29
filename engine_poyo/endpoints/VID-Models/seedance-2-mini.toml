@@ -23,7 +23,6 @@ type = "boolean"
 note = "Whether to generate an audio track."
 
 [params.resolution]
-required = true
 label = "Resolution"
 type = "select"
 default = "720p"

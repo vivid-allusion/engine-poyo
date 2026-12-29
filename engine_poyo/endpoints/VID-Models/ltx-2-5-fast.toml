@@ -20,6 +20,7 @@ duration_param_name = "duration"
 [params.duration]
 label = "Duration"
 type = "select"
+default = 6
 options = [
   { value = 6, label = "6" },
   { value = 8, label = "8" },
@@ -35,6 +36,7 @@ note = "Output duration in seconds; at most 10 at 1440p, 4k or 48/50 fps."
 [params.resolution]
 label = "Resolution"
 type = "select"
+default = "1080p"
 options = [
   { value = "720p", label = "720p" },
   { value = "1080p", label = "1080p" },
@@ -56,6 +58,7 @@ note = "Output aspect ratio."
 [params.fps]
 label = "Fps"
 type = "select"
+default = 25
 options = [
   { value = 24, label = "24" },
   { value = 25, label = "25" },
@@ -67,6 +70,7 @@ note = "Frames per second."
 [params.generate_audio]
 label = "Generate audio"
 type = "boolean"
+default = true
 note = "Generate a native audio track."
 
 [params.camera_motion]

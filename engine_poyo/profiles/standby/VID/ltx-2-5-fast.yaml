@@ -2,7 +2,11 @@ platform: poyo
 media_type: video
 endpoint: ltx-2.5-fast
 description: LTX 2.5 Fast
-parameters: {}
+parameters:
+  duration: 6
+  resolution: "1080p"
+  fps: 25
+  generate_audio: true
 prompt_prefix: ""
 prompt_suffix: ""
 image_url_param: image_urls

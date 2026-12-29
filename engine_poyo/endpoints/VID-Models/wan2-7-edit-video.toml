@@ -12,6 +12,7 @@ note = "unset — take the price from the provider's own pricing page before shi
 kind = "video"
 prompt = "required"
 slots = ["reference_image_url", "video_url"]
+required_slots = ["video_url"]
 duration_param_name = "duration"
 
 [params.aspect_ratio]

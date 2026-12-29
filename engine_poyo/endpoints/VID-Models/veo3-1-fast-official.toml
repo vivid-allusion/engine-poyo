@@ -33,7 +33,7 @@ options = [
   { value = 6, label = "6" },
   { value = 8, label = "8" },
 ]
-note = "Duration in seconds. Reference and first/last-frame modes of the lite model take 8 only."
+note = "Duration in seconds. Reference mode takes 8 only."
 
 [params.aspect_ratio]
 label = "Aspect ratio"
