@@ -206,13 +206,17 @@ class Engine:
 
     def _upload_local_pictures(self, item: InputFile, prefix: str) -> InputFile:
         """PoYo reads pictures by URL: a local file goes to its storage first."""
-        urls = []
-        for ref in item.reference_urls:
-            if not ref.startswith(("http://", "https://")):
-                self._emit(f"{prefix} ⬆️  Uploading {Path(ref).name}...")
-                ref = self._client().upload(ref)
-            urls.append(ref)
-        return dataclasses.replace(item, reference_urls=urls)
+        def upload(ref: str) -> str:
+            if ref.startswith(("http://", "https://")):
+                return ref
+            self._emit(f"{prefix} ⬆️  Uploading {Path(ref).name}...")
+            return self._client().upload(ref)
+
+        return dataclasses.replace(
+            item,
+            reference_urls=[upload(ref) for ref in item.reference_urls],
+            references={slot: [upload(ref) for ref in refs] for slot, refs in (item.references or {}).items()},
+        )
 
     def _dispatch(self, payload: dict, prefix: str, spec: EndpointSpec) -> dict:
         """Submit the task, wait for it, return its finished ``data``."""
