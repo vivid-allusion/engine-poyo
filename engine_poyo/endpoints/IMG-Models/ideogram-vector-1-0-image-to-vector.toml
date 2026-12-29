@@ -1,0 +1,26 @@
+id = "ideogram-vector-1-0-image-to-vector"
+label = "Ideogram Vector 1.0 Image to Vector"
+category = "IMG"
+platform = "poyo"
+endpoint = "ideogram-vector-1.0/image-to-vector"
+description = "Ideogram Vector 1.0 image to vector through PoYo. Returns SVG files."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "none"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+required_slots = ["image_urls"]
+
+[params.mode]
+label = "Mode"
+type = "select"
+default = "default"
+options = [
+  { value = "default", label = "default" },
+  { value = "simple", label = "simple" },
+]
+note = "Vectorisation mode."

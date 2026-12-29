@@ -15,6 +15,7 @@ Two rules learned the hard way elsewhere in the fleet:
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Callable
 from datetime import datetime
 from pathlib import Path
@@ -31,6 +32,8 @@ _MAGIC = (
     (b"fLaC", ".flac"),
     (b"\x1aE\xdf\xa3", ".webm"),
 )
+
+_SVG = re.compile(rb"\s*(?:\xef\xbb\xbf)?\s*(?:<\?xml[^>]*\?>\s*)?<svg[\s>]")
 
 
 def clean_format(value) -> str:
@@ -56,6 +59,8 @@ def sniff_extension(data: bytes, media_type: str) -> str:
         return ".webp"
     if data[4:8] == b"ftyp":
         return ".mp4"
+    if _SVG.match(data):
+        return ".svg"
     if _looks_like_text(data):
         return ".txt"
     return DEFAULT_EXTENSIONS.get(media_type, ".png")

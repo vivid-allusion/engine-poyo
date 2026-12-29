@@ -139,3 +139,14 @@ def test_every_entry_is_a_poyo_model():
     catalog = load_catalog()
     assert len(catalog) >= 51
     assert all(spec.known and "/" not in spec.id for spec in catalog.specs())
+
+
+@pytest.mark.parametrize("data", [
+    b"<svg xmlns='http://www.w3.org/2000/svg'></svg>",
+    b"\xef\xbb\xbf  \n<svg>",
+    b'<?xml version="1.0"?>\n<svg viewBox="0 0 1 1"/>',
+])
+def test_svg_bytes_are_saved_as_svg(data):
+    from engine_poyo.outputs import sniff_extension
+    assert sniff_extension(data, "image") == ".svg"
+    assert sniff_extension(b"<svgs are fun", "image") == ".txt"
