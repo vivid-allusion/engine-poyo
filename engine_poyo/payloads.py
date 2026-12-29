@@ -202,6 +202,11 @@ def shape_media(key: str, urls: list[str], spec: EndpointSpec) -> str | list[str
     if not urls:
         return []
     if spec.array_media(key):
+        if len(urls) < spec.media_min.get(key, 0):
+            raise EngineError(
+                f"{spec.model} needs {spec.media_min[key]} item(s) in '{key}' but {len(urls)} were "
+                f"provided — fix the markdown: {urls}"
+            )
         limit = spec.media_max.get(key, spec.media_limit)
         if limit and len(urls) > limit:
             raise EngineError(
