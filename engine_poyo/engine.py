@@ -296,6 +296,7 @@ class Engine:
                 saved_path=dest,
             )
 
+        params = self._profile.get("parameters") or {}
         return outputs.save_results(
             self._client(),
             dest_dir,
@@ -303,7 +304,7 @@ class Engine:
             media_type,
             stem,
             index,
-            output_format=outputs.clean_format((self._profile.get("parameters") or {}).get("output_format")),
+            output_format=outputs.clean_format(params.get("output_format") or params.get("format")),
             on_download=lambda: self._emit(f"{prefix} ⬇️  Downloading..."),
             on_saved=on_saved,
         )

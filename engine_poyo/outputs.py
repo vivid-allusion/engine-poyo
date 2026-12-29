@@ -44,7 +44,8 @@ def clean_format(value) -> str:
 
 def default_extension(profile: dict, media_type: str) -> str:
     """Extension for a precomputed name (the error placeholder's path)."""
-    output_format = clean_format((profile.get("parameters") or {}).get("output_format"))
+    params = profile.get("parameters") or {}
+    output_format = clean_format(params.get("output_format") or params.get("format"))
     return f".{output_format}" if output_format else DEFAULT_EXTENSIONS.get(media_type, ".png")
 
 
