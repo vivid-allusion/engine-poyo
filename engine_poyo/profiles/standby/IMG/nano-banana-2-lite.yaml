@@ -2,6 +2,6 @@ platform: poyo
 media_type: image
 endpoint: nano-banana-2-lite
 description: Nano Banana 2 Lite
-parameters:
+parameters: {}
 prompt_prefix: ""
 prompt_suffix: ""
