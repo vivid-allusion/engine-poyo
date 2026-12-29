@@ -89,6 +89,8 @@ def build_input(
     _add_speakers(payload, spec, second_voice)
     _add_media(payload, profile, spec, item)
     _add_duration(payload, profile, spec, item, warnings)
+    if spec.declares("title") and payload.get("custom_mode", True) is not False and "title" not in payload:
+        payload["title"] = item.path.stem[:80]
     for key, param in spec.params.items():
         if isinstance(param, dict) and param.get("required") and key not in payload:
             if "default" not in param:

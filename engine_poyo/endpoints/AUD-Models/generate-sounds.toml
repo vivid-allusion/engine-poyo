@@ -1,0 +1,77 @@
+id = "generate-sounds"
+label = "Suno Generate Sounds"
+category = "AUD"
+platform = "poyo"
+endpoint = "generate-sounds"
+description = "Suno sound effects, ambience and samples through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "required"
+
+[params.mv]
+label = "Model version"
+type = "select"
+required = true
+default = "V5_5"
+options = [
+  { value = "V5", label = "V5" },
+  { value = "V5_5", label = "V5_5" },
+  { value = "V6", label = "V6" },
+  { value = "V6_MINI", label = "V6_MINI" },
+  { value = "V6_WILD", label = "V6_WILD" },
+]
+note = "Suno model version."
+
+[params.sound_loop]
+label = "Loop"
+type = "boolean"
+default = false
+note = "When true, the result is loopable."
+
+[params.sound_tempo]
+label = "Tempo"
+type = "integer"
+min = 1
+max = 300
+note = "Tempo in BPM."
+
+[params.sound_key]
+label = "Key"
+type = "select"
+options = [
+  { value = "Cm", label = "Cm" },
+  { value = "C#m", label = "C#m" },
+  { value = "Dm", label = "Dm" },
+  { value = "D#m", label = "D#m" },
+  { value = "Em", label = "Em" },
+  { value = "Fm", label = "Fm" },
+  { value = "F#m", label = "F#m" },
+  { value = "Gm", label = "Gm" },
+  { value = "G#m", label = "G#m" },
+  { value = "Am", label = "Am" },
+  { value = "A#m", label = "A#m" },
+  { value = "Bm", label = "Bm" },
+  { value = "C", label = "C" },
+  { value = "C#", label = "C#" },
+  { value = "D", label = "D" },
+  { value = "D#", label = "D#" },
+  { value = "E", label = "E" },
+  { value = "F", label = "F" },
+  { value = "F#", label = "F#" },
+  { value = "G", label = "G" },
+  { value = "G#", label = "G#" },
+  { value = "A", label = "A" },
+  { value = "A#", label = "A#" },
+  { value = "B", label = "B" },
+]
+note = "Musical key."
+
+[params.grab_lyrics]
+label = "Grab lyrics"
+type = "boolean"
+default = false
+note = "Set when the prompt contains vocal material."

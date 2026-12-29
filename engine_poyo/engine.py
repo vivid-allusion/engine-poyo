@@ -40,6 +40,9 @@ DEFAULT_TASK_TIMEOUT = 3600.0
 #: PoYo's own paths.
 SUBMIT_PATH = "api/generate/submit"
 STATUS_PATH = "api/generate/status/{id}"
+MUSIC_DETAIL_PATH = "api/generate/detail/music?task_id={id}"
+#: Suno tasks are not on the status page, only on Query Music Detail.
+MUSIC_MODELS = frozenset({"generate-music", "generate-sounds"})
 
 
 class Engine:
@@ -220,7 +223,7 @@ class Engine:
         return tasks.await_job(
             self._make_request(prefix),
             job,
-            status_path=STATUS_PATH,
+            status_path=MUSIC_DETAIL_PATH if spec.model in MUSIC_MODELS else STATUS_PATH,
             poll_interval=self._poll_interval,
             timeout=self._task_timeout,
             emit=self._emit,
