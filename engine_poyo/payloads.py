@@ -91,6 +91,9 @@ def build_input(
         _shape_minimax(payload)
     _add_speakers(payload, spec, second_voice)
     _add_media(payload, profile, spec, item)
+    if spec.model == "qwen-image-2.1" and payload.get("size") == "auto" and not payload.get("image_urls"):
+        del payload["size"]
+        warnings.append(f"{spec.model} takes size 'auto' only with a picture — dropped")
     _add_duration(payload, profile, spec, item, warnings)
     add_keyframes(payload)
     if spec.declares("title") and payload.get("custom_mode", True) is not False and "title" not in payload:
