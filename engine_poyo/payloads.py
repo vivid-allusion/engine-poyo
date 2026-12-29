@@ -87,6 +87,8 @@ def build_input(
 
     if payload.get("output_format") == "ogg_opus":
         payload.pop("sample_rate", None)  # PoYo's Ogg Opus is always 48000
+    if spec.model == "minimax-music-2.6":
+        _shape_minimax(payload)
     _add_speakers(payload, spec, second_voice)
     _add_media(payload, profile, spec, item)
     _add_duration(payload, profile, spec, item, warnings)
@@ -99,6 +101,19 @@ def build_input(
                 raise EngineError(f"{spec.model} requires '{key}', and neither the profile nor the catalogue sets it")
             payload[key] = param["default"]
     return payload, warnings
+
+
+def _shape_minimax(payload: dict) -> None:
+    """MiniMax takes its audio settings nested, and refuses a song with neither lyrics nor a way to get them."""
+    audio = {key: _to_int(payload.pop(key)) if key != "format" else payload.pop(key)
+             for key in ("sample_rate", "bitrate", "format") if key in payload}
+    if audio:
+        payload["audio_setting"] = audio
+    if payload.get("is_instrumental") is True:
+        payload.pop("lyrics", None)
+        payload.pop("lyrics_optimizer", None)
+    elif "lyrics" not in payload:
+        payload["lyrics_optimizer"] = True
 
 
 def _add_speakers(payload: dict, spec: EndpointSpec, second_voice: Any) -> None:

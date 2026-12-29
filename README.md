@@ -38,6 +38,7 @@ PoYo's docs (`api-manual/<series>/<page>.json`).
 | `upload-and-cover-audio` | AUD | `prompt` |
 | `add-vocals` | AUD | `prompt` |
 | `generate-mashup` | AUD | `prompt` |
+| `minimax-music-2.6` | AUD | `prompt` |
 
 A local picture is uploaded to PoYo's storage first and its URL goes into
 `image_urls`; a web address is sent as it is.
