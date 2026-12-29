@@ -1,0 +1,58 @@
+id = "seedream-5-5-layerize"
+label = "Seedream 5.5 Layer Decomposition"
+category = "IMG"
+platform = "poyo"
+endpoint = "seedream-5.5-layerize"
+description = "Seedream 5.5 Layer Decomposition through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "optional"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+required_slots = ["image_urls"]
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "auto"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "1.5K", label = "1.5K" },
+  { value = "2K", label = "2K" },
+  { value = "auto", label = "auto" },
+]
+note = "Output resolution."
+
+[params.max_images]
+label = "Max_images"
+type = "integer"
+default = 30
+min = 2
+max = 100
+note = "Maximum number of images to return (base image plus layers)."
+
+[params.text_recognition]
+label = "Text_recognition"
+type = "boolean"
+default = false
+note = "Recognise text as its own layer."
+
+[params.output_format]
+label = "Output_format"
+type = "select"
+default = "png"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+]
+note = "Output image format."
+
+[params.enable_safety_checker]
+label = "Enable_safety_checker"
+type = "boolean"
+default = true
+note = "Optional safety checker switch. Defaults to true when omitted."

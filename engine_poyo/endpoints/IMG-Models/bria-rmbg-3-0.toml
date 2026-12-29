@@ -1,0 +1,16 @@
+id = "bria-rmbg-3-0"
+label = "Bria RMBG 3.0"
+category = "IMG"
+platform = "poyo"
+endpoint = "bria-rmbg-3.0"
+description = "Bria RMBG 3.0 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "optional"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+required_slots = ["image_urls"]
