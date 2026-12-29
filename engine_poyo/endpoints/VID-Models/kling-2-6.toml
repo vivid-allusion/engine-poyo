@@ -1,0 +1,47 @@
+id = "kling-2-6"
+label = "Kling 2.6"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-2.6"
+description = "Kling 2.6 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["end_image_url"]
+media_lists = ["image_urls"]
+duration_param_name = "duration"
+
+[params.sound]
+required = true
+label = "Sound"
+type = "boolean"
+default = true
+note = "When true: generated video contains sound; must be false when `end_image_url` has a value"
+
+[params.aspect_ratio]
+required = true
+label = "Aspect ratio"
+type = "select"
+default = "16:9"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Video aspect ratio (text-to-video only)"
+
+[params.duration]
+required = true
+label = "Duration"
+type = "select"
+default = 5
+options = [
+  { value = 5, label = "5" },
+  { value = 10, label = "10" },
+]
+note = "Video duration in seconds"

@@ -1,0 +1,30 @@
+id = "kling-2-1-standard"
+label = "Kling 2.1 Standard"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-2.1/standard"
+description = "Kling 2.1 Standard through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "start_image_url"
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = 5
+options = [
+  { value = 5, label = "5" },
+  { value = 10, label = "10" },
+]
+note = "Output duration in seconds"
+
+[params.negative_prompt]
+label = "Negative prompt"
+type = "text"
+note = "Optional negative prompt"

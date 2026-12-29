@@ -1,0 +1,55 @@
+id = "h3-max-turbo"
+label = "H3 Max Turbo"
+category = "VID"
+platform = "poyo"
+endpoint = "h3-max-turbo"
+description = "H3 Max Turbo through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_max = { image_urls = 2 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 5
+max = 15
+note = "Generated video duration in seconds."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "768p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "768p", label = "768p" },
+  { value = "1080p", label = "1080p" },
+]
+note = "Output resolution: 480p, 768p or 1080p. Uppercase P is also accepted."
+
+[params.enable_safety_checker]
+label = "Enable safety checker"
+type = "boolean"
+default = true
+note = "If set to true, the safety checker will be enabled. Defaults to true."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "21:9", label = "21:9" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Text-to-video only; defaults to 16:9. Omit when image_urls contains images."

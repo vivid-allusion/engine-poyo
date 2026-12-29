@@ -1,0 +1,58 @@
+id = "flux-3-keyframes-to-video"
+label = "Flux 3 Keyframes to Video"
+category = "VID"
+platform = "poyo"
+endpoint = "flux-3/keyframes-to-video"
+description = "Flux 3 Keyframes to Video through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "keyframes"
+media_lists = ["keyframes"]
+media_max = { keyframes = 10 }
+media_min = { keyframes = 1 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 5
+max = 20
+note = "Output duration in seconds (all Flux 3 models)."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+note = "Output resolution (all Flux 3 models)."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "21:9", label = "21:9" },
+  { value = "2:1", label = "2:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Output aspect ratio (all Flux 3 models)."
+
+[params.sound]
+label = "Sound"
+type = "boolean"
+default = true
+note = "Whether to generate audio (all Flux 3 models)."

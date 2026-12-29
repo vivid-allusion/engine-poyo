@@ -1,0 +1,47 @@
+id = "gemini-omni-1-2-flash"
+label = "Gemini Omni 1.2 Flash"
+category = "VID"
+platform = "poyo"
+endpoint = "gemini-omni-1.2-flash"
+description = "Gemini Omni 1.2 Flash through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["reference_image_urls", "reference_video_urls", "video_url"]
+media_lists = ["image_urls", "reference_image_urls", "reference_video_urls"]
+media_max = { image_urls = 2, reference_image_urls = 10, reference_video_urls = 3 }
+media_min = { image_urls = 1, reference_image_urls = 1, reference_video_urls = 1 }
+duration_param_name = "duration"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "360p", label = "360p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+note = "The resolution of the generated video. Available values are 360p, 720p, 1080p, and 4k."
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 3
+max = 15
+note = "Output duration in seconds, from 3 to 15. Default is 8. At most 10 when a last frame is provided. Not accepted for video editing."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "The aspect ratio of the generated video. 16:9 is landscape, and 9:16 is portrait. Not accepted for video editing."

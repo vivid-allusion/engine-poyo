@@ -86,3 +86,14 @@ the gate.
 ## Scope
 
 Image, video and audio (`engine-mgmt/SCOPE.md`). 3D and chat models are left out.
+
+## Video models
+
+One endpoint file per PoYo video model of the FLUX 3 to Kling O3 pages
+(`engine_poyo/endpoints/VID-Models/`), with the settings, the picture, video
+and sound inputs and their limits taken from each page's `.json` at
+`https://docs.poyo.ai/api-manual/video-series/<page>.json`.
+
+`flux-3/keyframes-to-video` and `flux-3-max/keyframes-to-video` take only
+pictures, sent as `keyframes`: each picture is uploaded first and placed on a
+frame (24 fps), spread evenly from frame 0 to the last frame of the clip.

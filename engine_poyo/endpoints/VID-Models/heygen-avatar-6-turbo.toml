@@ -1,0 +1,56 @@
+id = "heygen-avatar-6-turbo"
+label = "Heygen Avatar 6 Turbo"
+category = "VID"
+platform = "poyo"
+endpoint = "heygen-avatar-6-turbo"
+description = "Heygen Avatar 6 Turbo through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+slots = ["video_url", "audio_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+media_min = { image_urls = 1 }
+
+[params.avatar]
+label = "Avatar"
+type = "text"
+note = "Required in public avatar mode. The name of one of the 1,248 HeyGen public avatars listed in [Avatars and Voices](/api-manual/video-series/heygen-avatar-6-avatars), such as `Abigail Sofa Front`. Names match regardless of letter case and extra spaces."
+
+[params.text]
+label = "Text"
+type = "text"
+note = "Public avatar mode, in place of `audio_url`. The text the avatar reads aloud, up to 1,000 characters."
+
+[params.voice]
+label = "Voice"
+type = "text"
+default = "Warm Pro Narrator"
+note = "Public avatar mode with `text`. The HeyGen voice that reads the text: one of the 102 voices in [Avatars and Voices](/api-manual/video-series/heygen-avatar-6-avatars#voices). Names match regardless of letter case and extra spaces. Default: `Warm Pro Narrator`."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+]
+note = "Public avatar mode. Output aspect ratio. Default: `16:9`. In photo and reference video modes, the video keeps the aspect ratio of the input photo or video."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080p"
+options = [
+  { value = "1080p", label = "1080p" },
+  { value = "2K", label = "2K" },
+]
+note = "Output resolution. Default: `1080p`."

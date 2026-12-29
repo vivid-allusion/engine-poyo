@@ -1,0 +1,36 @@
+id = "kling-2-5-turbo-pro"
+label = "Kling 2.5 Turbo Pro"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-2.5-turbo-pro"
+description = "Kling 2.5 Turbo Pro through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "start_image_url"
+slots = ["end_image_url"]
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "select"
+default = 5
+options = [
+  { value = 5, label = "5" },
+  { value = 10, label = "10" },
+]
+note = "Output duration in seconds"
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "text"
+note = "Optional aspect ratio string"
+
+[params.negative_prompt]
+label = "Negative prompt"
+type = "text"
+note = "Optional negative prompt"

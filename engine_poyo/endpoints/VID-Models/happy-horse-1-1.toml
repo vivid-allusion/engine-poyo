@@ -1,0 +1,64 @@
+id = "happy-horse-1-1"
+label = "Happy Horse 1.1"
+category = "VID"
+platform = "poyo"
+endpoint = "happy-horse-1.1"
+description = "Happy Horse 1.1 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+slots = ["reference_image_urls"]
+media_lists = ["image_urls", "reference_image_urls"]
+media_max = { image_urls = 1, reference_image_urls = 9 }
+duration_param_name = "duration"
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "21:9", label = "21:9" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "4:5", label = "4:5" },
+  { value = "5:4", label = "5:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "9:21", label = "9:21" },
+]
+note = "Output aspect ratio for text-to-video and reference-to-video"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1080p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+note = "Output resolution"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 3
+max = 15
+note = "Output duration in seconds. Credits are calculated by duration and selected resolution."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647
+note = "Optional random seed for reproducible generation"
+
+[params.enable_safety_checker]
+label = "Enable safety checker"
+type = "boolean"
+note = "Enable content moderation for input and output"

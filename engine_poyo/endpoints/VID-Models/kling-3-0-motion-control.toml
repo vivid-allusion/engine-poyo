@@ -1,0 +1,39 @@
+id = "kling-3-0-motion-control"
+label = "Kling 3.0 Motion Control"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-3.0-motion-control"
+description = "Kling 3.0 Motion Control through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+slots = ["video_urls"]
+media_lists = ["image_urls", "video_urls"]
+media_max = { image_urls = 1, video_urls = 1 }
+media_min = { image_urls = 1, video_urls = 1 }
+
+[params.character_orientation]
+required = true
+label = "Character orientation"
+type = "select"
+default = "image"
+options = [
+  { value = "image", label = "image" },
+  { value = "video", label = "video" },
+]
+note = "Character orientation mode"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+note = "Output resolution"

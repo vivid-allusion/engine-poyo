@@ -1,0 +1,52 @@
+id = "kling-1-6-standard"
+label = "Kling 1.6 Standard"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-1.6/standard"
+description = "Kling 1.6 Standard through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "start_image_url"
+slots = ["image_urls"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 4 }
+media_min = { image_urls = 1 }
+duration_param_name = "duration"
+
+[params.duration]
+required = true
+label = "Duration"
+type = "select"
+default = 5
+options = [
+  { value = 5, label = "5" },
+  { value = 10, label = "10" },
+]
+note = "Output duration in seconds"
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Video aspect ratio. Standard supports this for text-to-video and elements. Standard image-to-video does not support aspect_ratio. Pro supports aspect_ratio across Kling 1.6 workflows"
+
+[params.negative_prompt]
+label = "Negative prompt"
+type = "text"
+note = "Optional negative prompt"
+
+[params.cfg_scale]
+label = "Cfg scale"
+type = "number"
+min = 0
+max = 1
+note = "Prompt guidance scale for text-to-video and image-to-video. Valid range is 0 to 1. Not supported when image_urls is provided"

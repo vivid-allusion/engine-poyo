@@ -1,0 +1,59 @@
+id = "kling-4-0"
+label = "Kling 4.0"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-4.0"
+description = "Kling 4.0 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+slots = ["reference_image_urls", "reference_video_urls", "video_url"]
+media_lists = ["reference_image_urls", "reference_video_urls", "image_urls"]
+media_max = { reference_image_urls = 10, reference_video_urls = 5, image_urls = 2 }
+media_min = { image_urls = 1 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+min = 3
+max = 30
+note = "Output duration in whole seconds. Ordinary generation defaults to 5 seconds; multi-shot generation follows the shot total. When supplied with multi_prompt, must equal the shot total. In editing, omit this field to retain the source video duration; chargeable output duration is rounded up to whole seconds."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+note = "Output video resolution. HDR output requires 1080p or 4k."
+
+[params.dynamic_range]
+label = "Dynamic range"
+type = "select"
+default = "sdr"
+options = [
+  { value = "sdr", label = "sdr" },
+  { value = "hdr", label = "hdr" },
+]
+note = "Output dynamic range. hdr produces 10-bit HDR video and requires resolution set to 1080p or 4k."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "21:9", label = "21:9" },
+]
+note = "Output aspect ratio for text and reference modes. When omitted, adapts to supplied materials, and text-only requests default to 16:9."

@@ -1,0 +1,53 @@
+id = "flux-3-1-image-to-video"
+label = "Flux 3.1 Image to Video"
+category = "VID"
+platform = "poyo"
+endpoint = "flux-3.1/image-to-video"
+description = "Flux 3.1 Image to Video through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+media_min = { image_urls = 1 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 5
+max = 20
+note = "Output video duration in whole seconds, from 5 to 20. Defaults to `5`."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "720p"
+options = [
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+]
+note = "Output resolution tier: `720p` (default, 1280x704 at 16:9) or `1080p`."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "21:9", label = "21:9" },
+  { value = "2:1", label = "2:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+  { value = "9:21", label = "9:21" },
+]
+note = "Output aspect ratio. `auto` (default) lets the model choose the frame proportions."

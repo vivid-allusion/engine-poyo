@@ -1,0 +1,41 @@
+id = "hailuo-02"
+label = "Hailuo 02"
+category = "VID"
+platform = "poyo"
+endpoint = "hailuo-02"
+description = "Hailuo 02 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["end_image_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 6, label = "6" },
+  { value = 10, label = "10" },
+]
+note = "Video duration in seconds (hailuo-02 only)"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+options = [
+  { value = "512P", label = "512P" },
+  { value = "768P", label = "768P" },
+]
+note = "Output resolution (hailuo-02 image-to-video only). Use 768P when end_image_url is provided; 512P is only available without end_image_url."
+
+[params.prompt_optimizer]
+label = "Prompt optimizer"
+type = "boolean"
+note = "Enable AI-powered prompt optimization"

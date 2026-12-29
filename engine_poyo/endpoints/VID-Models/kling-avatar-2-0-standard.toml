@@ -1,0 +1,18 @@
+id = "kling-avatar-2-0-standard"
+label = "Kling Avatar 2.0 Standard"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-avatar-2.0/standard"
+description = "Kling Avatar 2.0 Standard through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+slots = ["audio_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+media_min = { image_urls = 1 }

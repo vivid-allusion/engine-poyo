@@ -1,0 +1,50 @@
+id = "kling-o3-4k"
+label = "Kling O3 4K"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-o3/4K"
+description = "Kling O3 4K through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+slots = ["reference_image_urls"]
+media_lists = ["image_urls", "reference_image_urls"]
+duration_param_name = "duration"
+
+[params.duration]
+required = true
+label = "Duration"
+type = "integer"
+default = 5
+min = 3
+max = 15
+note = "Video duration in seconds. Valid range is 3-15 seconds. In multi-shot mode, this is the total duration of all shots"
+
+[params.multi_shots]
+required = true
+label = "Multi shots"
+type = "boolean"
+default = false
+note = "Enable multi-shot mode. When true, use `multi_prompt` instead of `prompt`. Default is false"
+
+[params.sound]
+required = true
+label = "Sound"
+type = "boolean"
+default = true
+note = "Whether to generate audio. This field is required. When `multi_shots` is true, this field must be true"
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Video aspect ratio. Supported in `text-to-video` and `reference-to-video`. This field is ignored in `image-to-video`"

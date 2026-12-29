@@ -1,0 +1,49 @@
+id = "hailuo-03"
+label = "Hailuo 03"
+category = "VID"
+platform = "poyo"
+endpoint = "hailuo-03"
+description = "Hailuo 03 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["reference_image_urls", "reference_video_urls", "reference_audio_urls"]
+media_lists = ["image_urls", "reference_image_urls", "reference_video_urls", "reference_audio_urls"]
+media_max = { image_urls = 2, reference_image_urls = 9, reference_video_urls = 3, reference_audio_urls = 3 }
+media_min = { image_urls = 1 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 5
+max = 15
+note = "Generated video duration in seconds."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "2K"
+options = [
+  { value = "2K", label = "2K" },
+]
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "adaptive", label = "adaptive" },
+  { value = "21:9", label = "21:9" },
+  { value = "16:9", label = "16:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "1:1", label = "1:1" },
+  { value = "3:4", label = "3:4" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Available for text-to-video and reference-to-video. Image-to-video follows the first image."

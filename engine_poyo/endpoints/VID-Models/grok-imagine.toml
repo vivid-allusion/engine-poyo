@@ -1,0 +1,48 @@
+id = "grok-imagine"
+label = "Grok Imagine"
+category = "VID"
+platform = "poyo"
+endpoint = "grok-imagine"
+description = "Grok Imagine through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+duration_param_name = "duration"
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Video aspect ratio (text-to-video only)"
+
+[params.mode]
+label = "Mode"
+type = "select"
+options = [
+  { value = "fun", label = "fun" },
+  { value = "normal", label = "normal" },
+  { value = "spicy", label = "spicy" },
+]
+note = "Generation style mode"
+
+[params.duration]
+label = "Duration"
+type = "select"
+options = [
+  { value = 6, label = "6" },
+  { value = 10, label = "10" },
+]
+note = "The duration of the generated video in seconds"

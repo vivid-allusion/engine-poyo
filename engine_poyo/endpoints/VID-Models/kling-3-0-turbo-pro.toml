@@ -1,0 +1,35 @@
+id = "kling-3-0-turbo-pro"
+label = "Kling 3.0 Turbo Pro"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-3.0-turbo/pro"
+description = "Kling 3.0 Turbo Pro through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+duration_param_name = "duration"
+
+[params.duration]
+label = "Duration"
+type = "integer"
+default = 5
+min = 3
+max = 15
+note = "Video duration in seconds. Defaults to 5 if omitted. When multi_prompt is used, this must equal the total multi_prompt duration if provided."
+
+[params.aspect_ratio]
+label = "Aspect ratio"
+type = "select"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+]
+note = "Video aspect ratio for text-to-video mode. Not supported when image_urls is provided."

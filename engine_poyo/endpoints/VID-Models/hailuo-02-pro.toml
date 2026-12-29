@@ -1,0 +1,22 @@
+id = "hailuo-02-pro"
+label = "Hailuo 02 Pro"
+category = "VID"
+platform = "poyo"
+endpoint = "hailuo-02-pro"
+description = "Hailuo 02 Pro through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["end_image_url"]
+media_lists = ["image_urls"]
+media_max = { image_urls = 1 }
+
+[params.prompt_optimizer]
+label = "Prompt optimizer"
+type = "boolean"
+note = "Enable AI-powered prompt optimization"
