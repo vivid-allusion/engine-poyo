@@ -1,0 +1,85 @@
+id = "elevenlabs-v4-turbo-tts"
+label = "ElevenLabs V4 Turbo TTS"
+category = "AUD"
+platform = "poyo"
+endpoint = "elevenlabs-v4-turbo-tts"
+description = "ElevenLabs V4 Turbo TTS through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "required"
+prompt_param = "text"
+
+[params.voice]
+label = "Voice"
+type = "text"
+default = "Rachel"
+note = "Voice name used for speech generation."
+
+[params.stability]
+label = "Stability"
+type = "number"
+default = 0.5
+min = 0
+max = 1
+note = "Voice stability from 0 to 1."
+
+[params.similarity_boost]
+label = "Similarity_boost"
+type = "number"
+default = 0.75
+min = 0
+max = 1
+note = "Similarity boost from 0 to 1."
+
+[params.timestamps]
+label = "Timestamps"
+type = "boolean"
+default = false
+note = "Whether to request word-level timestamps. When returned, timestamps are uploaded as a separate timestamps.json file in the task files list."
+
+[params.language_code]
+label = "Language_code"
+type = "text"
+note = "Optional ISO 639-1 language code used to enforce a language for the model."
+
+[params.apply_text_normalization]
+label = "Apply_text_normalization"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "on", label = "on" },
+  { value = "off", label = "off" },
+]
+note = "Controls text normalization."
+
+[params.output_format]
+label = "Output_format"
+type = "select"
+default = "mp3_44100_128"
+options = [
+  { value = "mp3_22050_32", label = "mp3_22050_32" },
+  { value = "mp3_44100_32", label = "mp3_44100_32" },
+  { value = "mp3_44100_64", label = "mp3_44100_64" },
+  { value = "mp3_44100_96", label = "mp3_44100_96" },
+  { value = "mp3_44100_128", label = "mp3_44100_128" },
+  { value = "mp3_44100_192", label = "mp3_44100_192" },
+  { value = "pcm_8000", label = "pcm_8000" },
+  { value = "pcm_16000", label = "pcm_16000" },
+  { value = "pcm_22050", label = "pcm_22050" },
+  { value = "pcm_24000", label = "pcm_24000" },
+  { value = "pcm_44100", label = "pcm_44100" },
+  { value = "pcm_48000", label = "pcm_48000" },
+  { value = "ulaw_8000", label = "ulaw_8000" },
+  { value = "alaw_8000", label = "alaw_8000" },
+  { value = "opus_48000_32", label = "opus_48000_32" },
+  { value = "opus_48000_64", label = "opus_48000_64" },
+  { value = "opus_48000_96", label = "opus_48000_96" },
+  { value = "opus_48000_128", label = "opus_48000_128" },
+  { value = "opus_48000_192", label = "opus_48000_192" },
+]
+note = "Output audio format. Formatted as codec_sample_rate_bitrate."
