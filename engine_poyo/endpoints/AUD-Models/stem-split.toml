@@ -1,0 +1,16 @@
+id = "stem-split"
+label = "Suno Stem Split"
+category = "AUD"
+platform = "poyo"
+endpoint = "stem-split"
+description = "Suno splits a song into its stems, each saved as its own sound."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+image_url_param = "upload_url"
+required_slots = ["upload_url"]
+slots = ["upload_url"]

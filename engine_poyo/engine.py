@@ -36,6 +36,8 @@ from .payloads import build_input, compose_prompt
 
 DEFAULT_POLL_INTERVAL = 2.0
 DEFAULT_TASK_TIMEOUT = 3600.0
+#: Suno's splitters also answer only on Query Music Detail.
+SPLIT_MODELS = frozenset({"separate-vocals", "stem-split", "upload-and-separate-vocals"})
 
 #: PoYo's own paths.
 SUBMIT_PATH = "api/generate/submit"
@@ -156,6 +158,8 @@ class Engine:
                             f"{prefix} 💾 Saved: {dest.name}", current=current, total=total, saved_path=dest
                         ),
                     )
+            for name, url in tasks.split_parts(record):
+                saved += self._save_results([url], media_type, f"{stem}-{name}", index, prefix, current, total, rel_dir)
             if not saved:
                 return [
                     self._error(
@@ -237,7 +241,7 @@ class Engine:
         return tasks.await_job(
             self._make_request(prefix),
             job,
-            status_path=MUSIC_DETAIL_PATH if spec.model in MUSIC_MODELS else STATUS_PATH,
+            status_path=MUSIC_DETAIL_PATH if spec.model in MUSIC_MODELS | SPLIT_MODELS else STATUS_PATH,
             poll_interval=self._poll_interval,
             timeout=self._task_timeout,
             emit=self._emit,

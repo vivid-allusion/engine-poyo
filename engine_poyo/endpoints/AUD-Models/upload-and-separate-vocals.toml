@@ -1,0 +1,42 @@
+id = "upload-and-separate-vocals"
+label = "Suno Upload and Separate Vocals"
+category = "AUD"
+platform = "poyo"
+endpoint = "upload-and-separate-vocals"
+description = "Suno splits an uploaded song into bass, drums, piano, guitar, vocals and other, each saved as its own sound."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+image_url_param = "audio_url"
+required_slots = ["audio_url"]
+slots = ["audio_url"]
+
+[params.model_name]
+label = "Model"
+type = "select"
+default = "base"
+options = [
+  { value = "base", label = "base" },
+  { value = "enhanced", label = "enhanced" },
+  { value = "instrumental", label = "instrumental" },
+]
+note = "Separation model."
+
+[params.output_type]
+label = "Output type"
+type = "select"
+default = "general"
+options = [
+  { value = "general", label = "general" },
+  { value = "bass", label = "bass" },
+  { value = "drums", label = "drums" },
+  { value = "other", label = "other" },
+  { value = "piano", label = "piano" },
+  { value = "guitar", label = "guitar" },
+  { value = "vocals", label = "vocals" },
+]
+note = "Which parts to separate."
