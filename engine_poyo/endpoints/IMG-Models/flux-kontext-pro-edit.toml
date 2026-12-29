@@ -13,6 +13,7 @@ kind = "image"
 prompt = "required"
 image_url_param = "image_urls"
 media_lists = ["image_urls"]
+required_slots = ["image_urls"]
 
 [params.size]
 label = "Size"

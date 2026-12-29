@@ -13,11 +13,13 @@ kind = "image"
 prompt = "required"
 image_url_param = "image_urls"
 media_lists = ["image_urls"]
+required_slots = ["image_urls"]
 
 [params.size]
 label = "Size"
 type = "select"
 default = "1:1"
+required = true
 options = [
   { value = "1:1", label = "1:1" },
   { value = "4:3", label = "4:3" },
@@ -34,6 +36,7 @@ note = "Aspect ratio of the output."
 label = "Resolution"
 type = "select"
 default = "1K"
+required = true
 options = [
   { value = "1K", label = "1K" },
   { value = "2K", label = "2K" },
