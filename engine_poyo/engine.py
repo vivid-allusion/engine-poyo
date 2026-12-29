@@ -41,8 +41,8 @@ DEFAULT_TASK_TIMEOUT = 3600.0
 SUBMIT_PATH = "api/generate/submit"
 STATUS_PATH = "api/generate/status/{id}"
 MUSIC_DETAIL_PATH = "api/generate/detail/music?task_id={id}"
-#: Suno tasks are not on the status page, only on Query Music Detail.
 SUBTITLE_MODELS = frozenset({"seed-audio-1.5-video-translation"})
+#: Suno tasks are not on the status page, only on Query Music Detail.
 MUSIC_MODELS = frozenset({"generate-music", "generate-sounds", "upload-and-cover-audio"})
 
 
