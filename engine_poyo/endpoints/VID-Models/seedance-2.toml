@@ -1,0 +1,59 @@
+id = "seedance-2"
+label = "Seedance 2"
+category = "VID"
+platform = "poyo"
+endpoint = "seedance-2"
+description = "Seedance 2 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["reference_image_urls", "reference_video_urls", "reference_audio_urls"]
+media_lists = ["image_urls", "reference_image_urls", "reference_video_urls", "reference_audio_urls"]
+duration_param_name = "duration"
+
+[params.generate_audio]
+label = "Generate_audio"
+type = "boolean"
+note = "Whether to generate an audio track."
+
+[params.resolution]
+required = true
+label = "Resolution"
+type = "select"
+default = "480p"
+options = [
+  { value = "480p", label = "480p" },
+  { value = "720p", label = "720p" },
+  { value = "1080p", label = "1080p" },
+  { value = "4k", label = "4k" },
+]
+note = "Output resolution. `seedance-2` supports `480p`, `720p`, `1080p`, and `4k`. `seedance-2-fast` supports `480p` and `720p` only."
+
+[params.aspect_ratio]
+label = "Aspect_ratio"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "1:1", label = "1:1" },
+  { value = "21:9", label = "21:9" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Optional output video aspect ratio."
+
+[params.duration]
+required = true
+label = "Duration"
+type = "integer"
+default = 5
+min = 4
+max = 15
+note = "Video duration in seconds. Supported values are integers from 4 to 15."

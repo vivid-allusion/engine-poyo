@@ -1,0 +1,11 @@
+platform: poyo
+media_type: image
+endpoint: seedream-4.5
+description: Seedream 4.5
+parameters:
+  size: "1:1"
+  n: 1
+  enable_safety_checker: true
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls

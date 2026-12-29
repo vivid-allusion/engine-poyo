@@ -1,0 +1,10 @@
+platform: poyo
+media_type: audio
+endpoint: elevenlabs-music
+description: ElevenLabs Music
+parameters:
+  is_instrumental: false
+  output_format: "mp3_44100_128"
+prompt_prefix: ""
+prompt_suffix: ""
+duration_param_name: duration

@@ -1,0 +1,12 @@
+platform: poyo
+media_type: video
+endpoint: kling-3.0/standard
+description: Kling 3.0 Standard
+parameters:
+  multi_shots: false
+  sound: true
+  aspect_ratio: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
+duration_param_name: duration

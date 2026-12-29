@@ -1,0 +1,11 @@
+platform: poyo
+media_type: audio
+endpoint: elevenlabs-v3-tts
+description: ElevenLabs V3 TTS
+parameters:
+  voice: "Rachel"
+  stability: 0.5
+  timestamps: false
+  apply_text_normalization: "auto"
+prompt_prefix: ""
+prompt_suffix: ""

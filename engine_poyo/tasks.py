@@ -1,0 +1,85 @@
+"""PoYo's one task shape: submit, poll, collect.
+
+    POST /api/generate/submit          -> {"code": 200, "data": {"task_id", "status"}}
+    GET  /api/generate/status/<id>     -> {"code": 200, "data": {"status", "files", "error_message"}}
+
+Kept apart from ``engine.py`` so the batch loop stays about control flow. The
+caller passes its request functions, its emit hook and its timing.
+"""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Callable
+
+from .transport import ProviderError
+
+RequestFn = Callable[..., dict]
+EmitFn = Callable[[str], None]
+
+#: Statuses a task can still leave on its own.
+LIVE_STATUSES = frozenset({"not_started", "running"})
+
+
+def submit(
+    request: RequestFn,
+    path: str,
+    body: dict,
+    *,
+    emit: EmitFn = lambda _msg: None,
+    prefix: str = "",
+) -> dict:
+    """Submit one task and return ``{"id", "status"}``."""
+    data = request("POST", path, body).get("data") or {}
+    task_id = str(data.get("task_id") or "")
+    if not task_id:
+        raise ProviderError(200, "PoYo accepted the request but returned no task_id")
+    emit(f"{prefix} 🧾 Task {task_id} accepted ({data.get('status') or 'not_started'})")
+    return {"id": task_id, "status": data.get("status") or "not_started"}
+
+
+def await_job(
+    request: RequestFn,
+    job: dict,
+    *,
+    status_path: str,
+    poll_interval: float,
+    timeout: float,
+    emit: EmitFn = lambda _msg: None,
+    prefix: str = "",
+) -> dict:
+    """Poll until the task is finished; return its ``data``."""
+    job_id = job["id"]
+    started = time.monotonic()
+    last_status = str(job.get("status") or "")
+    path = status_path.format(id=job_id)
+    while True:
+        if timeout and time.monotonic() - started > timeout:
+            raise ProviderError(
+                0,
+                f"Task {job_id} did not finish within {timeout:.0f}s — it keeps "
+                f"running at PoYo; collect it later with GET /{path}",
+            )
+        if poll_interval:
+            time.sleep(poll_interval)
+        data = request("GET", path).get("data") or {}
+        status = str(data.get("status") or "")
+        if status != last_status:
+            last_status = status
+            emit(f"{prefix} ⏳ Task {status}")
+        if status in LIVE_STATUSES:
+            continue
+        if status != "finished":
+            detail = data.get("error_message") or ""
+            raise ProviderError(200, f"Task {job_id} ended as {status or 'unknown'}" + (f" — {detail}" if detail else ""))
+        emit(f"{prefix} ✅ Task finished")
+        return data
+
+
+def output_urls(data: dict) -> list[str]:
+    """The finished task's media; a file_type "other" (speech timestamps) is not a take."""
+    return [
+        str(f["file_url"])
+        for f in data.get("files") or []
+        if isinstance(f, dict) and f.get("file_url") and f.get("file_type") != "other"
+    ]

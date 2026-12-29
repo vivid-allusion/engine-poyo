@@ -1,0 +1,50 @@
+id = "elevenlabs-v3-tts"
+label = "ElevenLabs V3 TTS"
+category = "AUD"
+platform = "poyo"
+endpoint = "elevenlabs-v3-tts"
+description = "ElevenLabs V3 TTS through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "required"
+prompt_param = "text"
+
+[params.voice]
+label = "Voice"
+type = "text"
+default = "Rachel"
+note = "Voice name used for speech generation."
+
+[params.stability]
+label = "Stability"
+type = "number"
+default = 0.5
+min = 0
+max = 1
+note = "Voice stability from 0 to 1."
+
+[params.timestamps]
+label = "Timestamps"
+type = "boolean"
+default = false
+note = "Whether to request word-level timestamps. When returned, timestamps are uploaded as a separate timestamps.json file in the task files list."
+
+[params.language_code]
+label = "Language_code"
+type = "text"
+note = "Optional ISO 639-1 language code used to enforce a language for the model."
+
+[params.apply_text_normalization]
+label = "Apply_text_normalization"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "on", label = "on" },
+  { value = "off", label = "off" },
+]
+note = "Controls text normalization."

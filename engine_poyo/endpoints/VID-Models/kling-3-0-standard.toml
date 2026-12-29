@@ -1,0 +1,50 @@
+id = "kling-3-0-standard"
+label = "Kling 3.0 Standard"
+category = "VID"
+platform = "poyo"
+endpoint = "kling-3.0/standard"
+description = "Kling 3.0 Standard through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "optional"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+duration_param_name = "duration"
+
+[params.duration]
+required = true
+label = "Duration"
+type = "integer"
+default = 5
+min = 3
+max = 15
+note = "Video duration in seconds. For single shot mode, duration can be 3-15 seconds. For multi-shot mode, duration is the total duration of all shots"
+
+[params.multi_shots]
+required = true
+label = "Multi_shots"
+type = "boolean"
+default = false
+note = "Enable multi-shot mode. When true, use multi_prompt array instead of prompt. When false, use prompt string. Default is false"
+
+[params.sound]
+required = true
+label = "Sound"
+type = "boolean"
+default = true
+note = "Whether to enable sound effects. true enables sound effects, false disables them. When multi_shots is true, this field must be true."
+
+[params.aspect_ratio]
+label = "Aspect_ratio"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Video aspect ratio. When the input does not contain reference images (image_urls), the default is 1:1 if the aspect_ratio parameter is not passed; when the input contains the first frame image, the aspect_ratio parameter will be ignored, and the output will use the aspect ratio of the first frame image"
