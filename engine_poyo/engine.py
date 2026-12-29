@@ -286,6 +286,7 @@ class Engine:
             media_type,
             stem,
             index,
+            output_format=outputs.clean_format((self._profile.get("parameters") or {}).get("output_format")),
             on_download=lambda: self._emit(f"{prefix} ⬇️  Downloading..."),
             on_saved=on_saved,
         )

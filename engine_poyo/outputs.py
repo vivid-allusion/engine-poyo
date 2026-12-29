@@ -48,8 +48,8 @@ def default_extension(profile: dict, media_type: str) -> str:
     return f".{output_format}" if output_format else DEFAULT_EXTENSIONS.get(media_type, ".png")
 
 
-def sniff_extension(data: bytes, media_type: str) -> str:
-    """Real extension from the stream's magic bytes."""
+def sniff_extension(data: bytes, media_type: str, output_format: str = "") -> str:
+    """Real extension from the stream's magic bytes; raw bytes get the requested format's."""
     for magic, ext in _MAGIC:
         if data.startswith(magic):
             return ext
@@ -63,6 +63,8 @@ def sniff_extension(data: bytes, media_type: str) -> str:
         return ".svg"
     if _looks_like_text(data):
         return ".txt"
+    if output_format:
+        return f".{output_format}"
     return DEFAULT_EXTENSIONS.get(media_type, ".png")
 
 
@@ -115,6 +117,7 @@ def save_results(
     stem: str,
     idx: int,
     *,
+    output_format: str = "",
     on_download: Callable[[], None] | None = None,
     on_saved: Callable[[Path], None] | None = None,
 ) -> list[Path]:
@@ -136,7 +139,7 @@ def save_results(
             continue
         suffix = "" if len(urls) == 1 else f"_{index}"
         base = output_name(stem, idx, suffix)
-        ext = sniff_extension(data, media_type)
+        ext = sniff_extension(data, media_type, output_format)
         staged = dest_dir / f".{base}{ext}.part"
         final = dest_dir / f"{base}{ext}"
         with open(staged, "wb") as handle:

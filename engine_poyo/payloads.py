@@ -84,6 +84,8 @@ def build_input(
     if prompt and not spec.prompt_never:
         payload[spec.prompt_param] = prompt
 
+    if payload.get("output_format") == "ogg_opus":
+        payload.pop("sample_rate", None)  # PoYo's Ogg Opus is always 48000
     _add_speakers(payload, spec, second_voice)
     _add_media(payload, profile, spec, item)
     _add_duration(payload, profile, spec, item, warnings)
@@ -161,6 +163,10 @@ def _add_media(payload: dict, profile: dict, spec: EndpointSpec, item: InputFile
         if urls:
             payload[slot] = shape_media(slot, urls, spec)
 
+    given = [key for key in spec.media_exclusive if payload.get(key)]
+    if len(given) > 1:
+        raise EngineError(f"{spec.model} takes {' or '.join(spec.media_exclusive)}, not several together: got {given}")
+
     for slot in spec.required_slots:
         if not payload.get(slot):
             raise EngineError(
@@ -194,9 +200,10 @@ def shape_media(key: str, urls: list[str], spec: EndpointSpec) -> str | list[str
     if not urls:
         return []
     if spec.array_media(key):
-        if spec.media_limit and len(urls) > spec.media_limit:
+        limit = spec.media_max.get(key, spec.media_limit)
+        if limit and len(urls) > limit:
             raise EngineError(
-                f"{spec.model} takes {spec.media_limit} picture(s) in '{key}' but {len(urls)} were "
+                f"{spec.model} takes {limit} item(s) in '{key}' but {len(urls)} were "
                 f"provided — fix the markdown: {urls}"
             )
         return list(urls)
