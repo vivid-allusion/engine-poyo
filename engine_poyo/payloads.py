@@ -21,6 +21,7 @@ from typing import Any
 
 from .catalog import NON_PAYLOAD_KEYS, EndpointSpec
 from .datatypes import EngineError, InputFile
+from .grouping import group_params
 from .keyframes import add_keyframes
 
 _TRUE = {"true", "yes", "1", "on"}
@@ -96,6 +97,7 @@ def build_input(
         warnings.append(f"{spec.model} takes size 'auto' only with a picture — dropped")
     _add_duration(payload, profile, spec, item, warnings)
     add_keyframes(payload)
+    group_params(payload, spec)
     if spec.declares("title") and payload.get("custom_mode", True) is not False and "title" not in payload:
         payload["title"] = item.path.stem[:80]
     for key, param in spec.params.items():

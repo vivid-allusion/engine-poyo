@@ -1,0 +1,103 @@
+id = "xai-tts-1"
+label = "xAI TTS 1"
+category = "AUD"
+platform = "poyo"
+endpoint = "xai-tts-1"
+description = "xAI TTS 1 speech from text, in one of five voices, through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "required"
+prompt_param = "text"
+
+[params.voice]
+label = "Voice"
+type = "select"
+default = "eve"
+options = [
+  { value = "eve", label = "eve" },
+  { value = "ara", label = "ara" },
+  { value = "rex", label = "rex" },
+  { value = "sal", label = "sal" },
+  { value = "leo", label = "leo" },
+]
+note = "Voice used for speech generation."
+
+[params.language_code]
+label = "Language_code"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "en", label = "en" },
+  { value = "ar-EG", label = "ar-EG" },
+  { value = "ar-SA", label = "ar-SA" },
+  { value = "ar-AE", label = "ar-AE" },
+  { value = "bn", label = "bn" },
+  { value = "zh", label = "zh" },
+  { value = "fr", label = "fr" },
+  { value = "de", label = "de" },
+  { value = "hi", label = "hi" },
+  { value = "id", label = "id" },
+  { value = "it", label = "it" },
+  { value = "ja", label = "ja" },
+  { value = "ko", label = "ko" },
+  { value = "pt-BR", label = "pt-BR" },
+  { value = "pt-PT", label = "pt-PT" },
+  { value = "ru", label = "ru" },
+  { value = "es-MX", label = "es-MX" },
+  { value = "es-ES", label = "es-ES" },
+  { value = "tr", label = "tr" },
+  { value = "vi", label = "vi" },
+]
+note = "Spoken language, or auto to detect it."
+
+[params.output_format_codec]
+label = "Output_format_codec"
+type = "select"
+default = "mp3"
+group = "output_format"
+field = "codec"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+  { value = "pcm", label = "pcm" },
+  { value = "mulaw", label = "mulaw" },
+  { value = "alaw", label = "alaw" },
+]
+note = "Audio codec."
+
+[params.output_format_sample_rate]
+label = "Output_format_sample_rate"
+type = "select"
+default = "24000"
+group = "output_format"
+field = "sample_rate"
+options = [
+  { value = "8000", label = "8000" },
+  { value = "16000", label = "16000" },
+  { value = "22050", label = "22050" },
+  { value = "24000", label = "24000" },
+  { value = "44100", label = "44100" },
+  { value = "48000", label = "48000" },
+]
+note = "Sample rate in Hz."
+
+[params.output_format_bit_rate]
+label = "Output_format_bit_rate"
+type = "select"
+default = "128000"
+group = "output_format"
+field = "bit_rate"
+only_when = { output_format_codec = "mp3" }
+options = [
+  { value = "32000", label = "32000" },
+  { value = "64000", label = "64000" },
+  { value = "96000", label = "96000" },
+  { value = "128000", label = "128000" },
+  { value = "192000", label = "192000" },
+]
+note = "Bit rate in bits per second, MP3 only."
