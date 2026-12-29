@@ -1,0 +1,79 @@
+id = "ideogram-v4-5"
+label = "Ideogram V4.5"
+category = "IMG"
+platform = "poyo"
+endpoint = "ideogram-v4.5"
+description = "Ideogram V4.5 through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 8
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "medium"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+default = "1:1 HD"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "1:1 HD", label = "1:1 HD" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1024x1024", label = "1024x1024" },
+  { value = "1024x3072", label = "1024x3072" },
+  { value = "1120x896", label = "1120x896" },
+  { value = "1152x2944", label = "1152x2944" },
+  { value = "1152x864", label = "1152x864" },
+  { value = "1248x3328", label = "1248x3328" },
+  { value = "1248x832", label = "1248x832" },
+  { value = "1280x3072", label = "1280x3072" },
+  { value = "1280x720", label = "1280x720" },
+  { value = "1280x800", label = "1280x800" },
+  { value = "1296x3168", label = "1296x3168" },
+  { value = "1440x2560", label = "1440x2560" },
+  { value = "1440x2880", label = "1440x2880" },
+  { value = "1440x720", label = "1440x720" },
+  { value = "1600x2560", label = "1600x2560" },
+  { value = "1664x2496", label = "1664x2496" },
+  { value = "1728x2304", label = "1728x2304" },
+  { value = "1792x2240", label = "1792x2240" },
+  { value = "2048x2048", label = "2048x2048" },
+  { value = "2240x1792", label = "2240x1792" },
+  { value = "2304x1728", label = "2304x1728" },
+  { value = "2496x1664", label = "2496x1664" },
+  { value = "2560x1440", label = "2560x1440" },
+  { value = "2560x1600", label = "2560x1600" },
+  { value = "2880x1440", label = "2880x1440" },
+  { value = "2944x1152", label = "2944x1152" },
+  { value = "3072x1024", label = "3072x1024" },
+  { value = "3072x1280", label = "3072x1280" },
+  { value = "3168x1296", label = "3168x1296" },
+  { value = "3328x1248", label = "3328x1248" },
+  { value = "720x1280", label = "720x1280" },
+  { value = "720x1440", label = "720x1440" },
+  { value = "800x1280", label = "800x1280" },
+  { value = "832x1248", label = "832x1248" },
+  { value = "864x1152", label = "864x1152" },
+  { value = "896x1120", label = "896x1120" },
+]

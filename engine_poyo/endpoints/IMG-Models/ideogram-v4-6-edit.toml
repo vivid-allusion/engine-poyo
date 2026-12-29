@@ -1,0 +1,80 @@
+id = "ideogram-v4-6-edit"
+label = "Ideogram V4.6 Edit"
+category = "IMG"
+platform = "poyo"
+endpoint = "ideogram-v4.6-edit"
+description = "Ideogram V4.6 Edit through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+required_slots = ["image_urls"]
+
+[params.edit_precision]
+label = "Edit precision"
+type = "select"
+default = "regular"
+options = [
+  { value = "regular", label = "regular" },
+  { value = "high", label = "high" },
+]
+
+[params.context_window]
+label = "Context window"
+type = "select"
+default = "none"
+options = [
+  { value = "none", label = "none" },
+  { value = "auto", label = "auto" },
+]
+
+[params.size]
+label = "Size"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "1:1", label = "1:1" },
+  { value = "1:1 HD", label = "1:1 HD" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "medium"
+options = [
+  { value = "very_low", label = "very_low" },
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+
+[params.background]
+label = "Background"
+type = "select"
+options = [
+  { value = "transparent", label = "transparent" },
+  { value = "opaque", label = "opaque" },
+]
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 8
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 2147483647
