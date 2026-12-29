@@ -241,7 +241,7 @@ class Engine:
         return tasks.await_job(
             self._make_request(prefix),
             job,
-            status_path=MUSIC_DETAIL_PATH if spec.model in MUSIC_MODELS | SPLIT_MODELS else STATUS_PATH,
+            status_path=MUSIC_DETAIL_PATH if spec.model in MUSIC_MODELS | SPLIT_MODELS | {"replace-section"} else STATUS_PATH,
             poll_interval=self._poll_interval,
             timeout=self._task_timeout,
             emit=self._emit,

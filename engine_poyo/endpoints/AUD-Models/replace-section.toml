@@ -1,0 +1,60 @@
+id = "replace-section"
+label = "Suno Replace Section"
+category = "AUD"
+platform = "poyo"
+endpoint = "replace-section"
+description = "Suno redoes one part of an earlier Suno song between two times; the shot's words are the whole song's lyrics after the change."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "required"
+prompt_param = "full_lyrics"
+
+[params.task_id]
+required = true
+label = "Task ID"
+type = "text"
+note = "The task id of the earlier Suno task that made the song."
+
+[params.audio_id]
+required = true
+label = "Audio ID"
+type = "text"
+note = "The audio id of the earlier Suno song to change."
+
+[params.tags]
+label = "Tags"
+type = "text"
+note = "Music styles."
+
+[params.title]
+label = "Title"
+type = "text"
+note = "Track title."
+
+[params.infill_start_s]
+required = true
+label = "Start (s)"
+type = "number"
+min = 0
+note = "Where the part to redo starts, in seconds."
+
+[params.infill_end_s]
+required = true
+label = "End (s)"
+type = "number"
+min = 0
+note = "Where the part to redo ends, in seconds; at least 10 seconds after the start."
+
+[params.prompt]
+label = "Prompt"
+type = "text"
+note = "What the new part should sound like."
+
+[params.negative_tags]
+label = "Negative tags"
+type = "text"
+note = "Styles to avoid."

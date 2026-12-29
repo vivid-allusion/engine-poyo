@@ -105,6 +105,8 @@ def build_input(
             if "default" not in param:
                 raise EngineError(f"{spec.model} requires '{key}', and neither the profile nor the catalogue sets it")
             payload[key] = param["default"]
+    if spec.model == "replace-section" and not payload["infill_end_s"] - payload["infill_start_s"] >= 10:
+        raise EngineError("replace-section: the part to redo must end at least 10 seconds after it starts")
     return payload, warnings
 
 
