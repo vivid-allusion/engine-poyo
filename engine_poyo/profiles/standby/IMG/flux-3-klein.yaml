@@ -1,0 +1,12 @@
+platform: poyo
+media_type: image
+endpoint: flux-3-klein
+description: Flux 3 Klein
+parameters:
+  size: "1:1"
+  resolution: "1K"
+  n: 1
+  output_format: "png"
+  enable_safety_checker: true
+prompt_prefix: ""
+prompt_suffix: ""

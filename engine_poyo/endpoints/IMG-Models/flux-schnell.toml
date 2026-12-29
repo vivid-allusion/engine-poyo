@@ -1,0 +1,44 @@
+id = "flux-schnell"
+label = "Flux Schnell"
+category = "IMG"
+platform = "poyo"
+endpoint = "flux-schnell"
+description = "Flux Schnell through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.size]
+label = "Size"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "1:1 HD", label = "1:1 HD" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+]
+note = "Output size preset"
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+note = "Number of images to generate"
+
+[params.output_format]
+label = "Output format"
+type = "select"
+default = "png"
+options = [
+  { value = "jpeg", label = "jpeg" },
+  { value = "png", label = "png" },
+]
+note = "Output image format"

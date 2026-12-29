@@ -1,0 +1,11 @@
+platform: poyo
+media_type: image
+endpoint: flux-dev
+description: Flux Dev
+parameters:
+  size: "1:1"
+  n: 1
+  output_format: "png"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
