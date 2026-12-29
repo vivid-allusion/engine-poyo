@@ -36,6 +36,7 @@ PoYo's docs (`api-manual/<series>/<page>.json`).
 | `seed-audio-1.5-video-dubbing` | AUD | `prompt` |
 | `seed-audio-1.5-video-translation` | VID | none |
 | `upload-and-cover-audio` | AUD | `prompt` |
+| `add-vocals` | AUD | `prompt` |
 
 A local picture is uploaded to PoYo's storage first and its URL goes into
 `image_urls`; a web address is sent as it is.
