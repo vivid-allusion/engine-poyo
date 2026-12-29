@@ -1,0 +1,10 @@
+platform: poyo
+media_type: image
+endpoint: flux-2-flex
+description: Flux 2 Flex
+parameters:
+  size: "1:1"
+  resolution: 1K
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls

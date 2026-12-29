@@ -1,0 +1,10 @@
+platform: poyo
+media_type: image
+endpoint: flux-kontext-pro-edit
+description: Flux Kontext Pro Edit
+parameters:
+  size: "1:1"
+  output_format: png
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls

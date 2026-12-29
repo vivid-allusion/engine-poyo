@@ -1,0 +1,40 @@
+id = "flux-kontext-max"
+label = "Flux Kontext Max"
+category = "IMG"
+platform = "poyo"
+endpoint = "flux-kontext-max"
+description = "Flux Kontext Max through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+
+[params.size]
+label = "Size"
+type = "select"
+default = "1:1"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "21:9", label = "21:9" },
+  { value = "9:21", label = "9:21" },
+]
+note = "Aspect ratio of the output."
+
+[params.output_format]
+label = "Output format"
+type = "select"
+default = "png"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpg", label = "jpg" },
+]
+note = "Output image format."

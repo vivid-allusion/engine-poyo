@@ -1,0 +1,10 @@
+platform: poyo
+media_type: image
+endpoint: flux-2-pro
+description: Flux 2 Pro
+parameters:
+  size: "1:1"
+  resolution: 1K
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
