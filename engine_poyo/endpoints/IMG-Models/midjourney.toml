@@ -1,0 +1,89 @@
+id = "midjourney"
+label = "Midjourney"
+category = "IMG"
+platform = "poyo"
+endpoint = "midjourney"
+description = "Midjourney through PoYo. Each run returns four pictures."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+
+[params.size]
+label = "Size"
+type = "text"
+default = "1:1"
+note = "Aspect ratio as w:h, for example 1:1 or 16:9."
+
+[params.version]
+label = "Version"
+type = "select"
+default = "8.2"
+options = [
+  { value = "8.2", label = "8.2" },
+  { value = "8.1", label = "8.1" },
+  { value = "7", label = "7" },
+  { value = "6.1", label = "6.1" },
+  { value = "5.2", label = "5.2" },
+  { value = "5.1", label = "5.1" },
+  { value = "niji 8", label = "niji 8" },
+  { value = "niji 7", label = "niji 7" },
+  { value = "niji 6", label = "niji 6" },
+]
+note = "Midjourney version."
+
+[params.speed]
+label = "Speed"
+type = "select"
+default = "fast"
+options = [
+  { value = "relax", label = "relax" },
+  { value = "fast", label = "fast" },
+  { value = "turbo", label = "turbo" },
+]
+note = "Generation speed."
+
+[params.stylize]
+label = "Stylize"
+type = "integer"
+min = 0
+max = 1000
+note = "Stylize strength (0-1000)."
+
+[params.chaos]
+label = "Chaos"
+type = "integer"
+min = 0
+max = 100
+note = "Chaos (0-100)."
+
+[params.weird]
+label = "Weird"
+type = "integer"
+min = 0
+max = 3000
+note = "Weirdness (0-3000)."
+
+[params.seed]
+label = "Seed"
+type = "integer"
+min = 0
+max = 4294967295
+note = "Random seed (0-4294967295)."
+
+[params.raw]
+label = "Raw"
+type = "boolean"
+default = false
+note = "Raw style."
+
+[params.enable_safety_checker]
+label = "Enable_safety_checker"
+type = "boolean"
+default = true
+note = "Optional safety checker switch. Defaults to true when omitted."
