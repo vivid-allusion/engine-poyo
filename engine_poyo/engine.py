@@ -42,6 +42,7 @@ SUBMIT_PATH = "api/generate/submit"
 STATUS_PATH = "api/generate/status/{id}"
 MUSIC_DETAIL_PATH = "api/generate/detail/music?task_id={id}"
 #: Suno tasks are not on the status page, only on Query Music Detail.
+SUBTITLE_MODELS = frozenset({"seed-audio-1.5-video-translation"})
 MUSIC_MODELS = frozenset({"generate-music", "generate-sounds", "upload-and-cover-audio"})
 
 
@@ -146,6 +147,15 @@ class Engine:
                     f"{prefix} 💾 Saved: {dest.name}", current=current, total=total, saved_path=dest
                 ),
             )
+            if spec.model in SUBTITLE_MODELS:
+                for name, url in tasks.subtitle_files(record):
+                    saved += outputs.save_texts(
+                        self._output_dir / rel_dir if rel_dir else self._output_dir,
+                        [self._client().download(url).decode("utf-8")], f"{stem}-{name}", index, ext=".srt",
+                        on_saved=lambda dest: self._emit(
+                            f"{prefix} 💾 Saved: {dest.name}", current=current, total=total, saved_path=dest
+                        ),
+                    )
             if not saved:
                 return [
                     self._error(

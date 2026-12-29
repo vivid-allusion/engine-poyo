@@ -1,0 +1,98 @@
+id = "seed-audio-1.5-video-translation"
+label = "Seed Audio 1.5 Video Translation"
+category = "VID"
+platform = "poyo"
+endpoint = "seed-audio-1.5-video-translation"
+description = "ByteDance Seed Audio 1.5 through PoYo: translates the speech of a video (Chinese or English) into another language and dubs it."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "none"
+image_url_param = "video_url"
+required_slots = ["video_url"]
+slots = ["video_url"]
+
+[params.target_language]
+required = true
+label = "Target language"
+type = "select"
+options = [
+  { value = "zh", label = "Chinese" },
+  { value = "en", label = "English" },
+  { value = "ja", label = "Japanese" },
+  { value = "ko", label = "Korean" },
+  { value = "de", label = "German" },
+  { value = "fr", label = "French" },
+  { value = "pt-BR", label = "Portuguese (Brazil)" },
+  { value = "th", label = "Thai" },
+  { value = "id", label = "Indonesian" },
+  { value = "vi", label = "Vietnamese" },
+  { value = "ms", label = "Malay" },
+  { value = "fil", label = "Filipino" },
+  { value = "it", label = "Italian" },
+  { value = "ru", label = "Russian" },
+  { value = "nl", label = "Dutch" },
+  { value = "pl", label = "Polish" },
+  { value = "tr", label = "Turkish" },
+  { value = "sv", label = "Swedish" },
+  { value = "es-ES", label = "Spanish (Spain)" },
+  { value = "es-MX", label = "Spanish (Mexico)" },
+  { value = "ar", label = "Arabic" },
+  { value = "pt-PT", label = "Portuguese (Portugal)" },
+  { value = "fi", label = "Finnish" },
+  { value = "da", label = "Danish" },
+  { value = "no", label = "Norwegian" },
+  { value = "cs", label = "Czech" },
+  { value = "hu", label = "Hungarian" },
+  { value = "el", label = "Greek" },
+  { value = "ro", label = "Romanian" },
+  { value = "hi", label = "Hindi" },
+]
+note = "Language of the dubbed speech."
+
+[params.dialogue_enhancement]
+label = "Dialogue enhancement"
+type = "select"
+default = "off"
+options = [
+  { value = "off", label = "off" },
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+]
+note = "How much to enhance the dialogue."
+
+[params.output_format]
+label = "Output format"
+type = "select"
+default = "mp3"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+  { value = "pcm", label = "pcm" },
+  { value = "ogg_opus", label = "ogg_opus" },
+]
+note = "Audio format. ogg_opus is always 48000 Hz."
+
+[params.sample_rate]
+label = "Sample rate"
+type = "select"
+default = 44100
+options = [
+  { value = 8000, label = "8000" },
+  { value = 16000, label = "16000" },
+  { value = 24000, label = "24000" },
+  { value = 32000, label = "32000" },
+  { value = 44100, label = "44100" },
+  { value = 48000, label = "48000" },
+]
+note = "Sample rate in Hz."
+
+[params.enable_safety_checker]
+label = "Enable safety checker"
+type = "boolean"
+default = true
+note = "Whether to run PoYo's safety check."

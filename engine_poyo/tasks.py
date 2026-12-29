@@ -96,3 +96,12 @@ def output_texts(data: dict) -> list[str]:
         for f in data.get("files") or []
         if isinstance(f, dict) and f.get("file_type") == "text" and isinstance((f.get("data") or {}).get("text"), str)
     ]
+
+
+def subtitle_files(data: dict) -> list[tuple[str, str]]:
+    """(name, url) of the file_type "other" files: the translation's two SRT files."""
+    return [
+        (str(f.get("name") or "subtitles"), str(f["file_url"]))
+        for f in data.get("files") or []
+        if isinstance(f, dict) and f.get("file_url") and f.get("file_type") == "other"
+    ]

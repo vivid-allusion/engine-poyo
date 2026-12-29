@@ -89,15 +89,16 @@ def save_texts(
     stem: str,
     idx: int,
     *,
+    ext: str = ".txt",
     on_saved: Callable[[Path], None] | None = None,
 ) -> list[Path]:
-    """Write each text result as a UTF-8 ``.txt`` file, the same atomic way."""
+    """Write each text result as a UTF-8 file (``.txt`` unless told), the same atomic way."""
     dest_dir.mkdir(parents=True, exist_ok=True)
     saved: list[Path] = []
     for index, text in enumerate(texts):
         base = output_name(stem, idx, "" if len(texts) == 1 else f"_{index}")
-        staged = dest_dir / f".{base}.txt.part"
-        final = dest_dir / f"{base}.txt"
+        staged = dest_dir / f".{base}{ext}.part"
+        final = dest_dir / f"{base}{ext}"
         with open(staged, "w", encoding="utf-8") as handle:
             handle.write(text)
             handle.flush()
