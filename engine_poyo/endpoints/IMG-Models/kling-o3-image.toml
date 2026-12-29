@@ -1,0 +1,59 @@
+id = "kling-o3-image"
+label = "Kling O3 Image"
+category = "IMG"
+platform = "poyo"
+endpoint = "kling-o3-image"
+description = "Kling O3 Image through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+note = "Output resolution."
+
+[params.size]
+label = "Size"
+type = "select"
+default = "16:9"
+options = [
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "1:1", label = "1:1" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "21:9", label = "21:9" },
+]
+note = "Aspect ratio of the output."
+
+[params.output_format]
+label = "Output format"
+type = "select"
+default = "png"
+options = [
+  { value = "jpeg", label = "jpeg" },
+  { value = "png", label = "png" },
+  { value = "webp", label = "webp" },
+]
+note = "Output image format."
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 9
+note = "Number of images to generate (1-9)."
