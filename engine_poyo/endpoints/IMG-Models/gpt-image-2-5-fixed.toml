@@ -1,0 +1,55 @@
+id = "gpt-image-2-5-fixed"
+label = "GPT Image 2.5 Fixed"
+category = "IMG"
+platform = "poyo"
+endpoint = "gpt-image-2.5-fixed"
+description = "GPT Image 2.5 Fixed through PoYo. Pictures given are edited; words only make a new one."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+
+[params.version]
+label = "Version"
+type = "select"
+default = "flare"
+options = [
+  { value = "flare", label = "flare" },
+  { value = "sunburst", label = "sunburst" },
+]
+note = "Which GPT Image line to use."
+
+[params.size]
+label = "Size"
+type = "select"
+default = "1:1"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "1:1", label = "1:1" },
+  { value = "16:9", label = "16:9" },
+  { value = "9:16", label = "9:16" },
+  { value = "4:3", label = "4:3" },
+  { value = "3:4", label = "3:4" },
+  { value = "3:2", label = "3:2" },
+  { value = "2:3", label = "2:3" },
+  { value = "5:4", label = "5:4" },
+  { value = "4:5", label = "4:5" },
+  { value = "21:9", label = "21:9" },
+]
+note = "Aspect ratio of the output."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+note = "Output resolution."

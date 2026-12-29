@@ -1,0 +1,68 @@
+id = "gpt-image-2-5-sunburst"
+label = "GPT Image 2.5 Sunburst"
+category = "IMG"
+platform = "poyo"
+endpoint = "gpt-image-2.5-sunburst"
+description = "GPT Image 2.5 Sunburst through PoYo. Pictures given are edited; words only make a new one."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+slots = ["mask_url"]
+media_lists = ["image_urls"]
+
+[params.size]
+label = "Size"
+type = "text"
+default = "1:1"
+note = "Aspect ratio of the output, free text such as 1:1 or 16:9."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+  { value = "4K", label = "4K" },
+]
+note = "Output resolution."
+
+[params.quality]
+label = "Quality"
+type = "select"
+default = "high"
+options = [
+  { value = "low", label = "low" },
+  { value = "medium", label = "medium" },
+  { value = "high", label = "high" },
+  { value = "xhigh", label = "xhigh" },
+  { value = "max", label = "max" },
+]
+note = "Rendering quality."
+
+[params.background]
+label = "Background"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "auto" },
+  { value = "transparent", label = "transparent" },
+  { value = "opaque", label = "opaque" },
+]
+note = "Background of the picture."
+
+[params.output_format]
+label = "Output format"
+type = "select"
+default = "png"
+options = [
+  { value = "png", label = "png" },
+  { value = "jpeg", label = "jpeg" },
+  { value = "webp", label = "webp" },
+]
+note = "File format of the picture."
