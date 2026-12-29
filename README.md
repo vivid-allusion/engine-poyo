@@ -1,86 +1,13 @@
 # engine-poyo
 
+> **Unofficial.** This is an independent, open-source client for PoYo AI's documented API. PoYo AI did not make it and does not endorse or sponsor it, and we are not affiliated with PoYo AI. The engine is named after the service it connects to. PoYo AI and the model names used here belong to their owners. You use PoYo AI with your own account and your own key, under PoYo AI's own terms.
+
 Engine for **PoYo** (https://poyo.ai): image, video and audio models through
 one key, `POYO_API_KEY`. The uniform interface the Generators call instead of
 talking to PoYo directly.
 
-Scaffolded by `new_engine.py`; every entry comes from the model's own page in
-PoYo's docs (`api-manual/<series>/<page>.json`).
-
-| Endpoint | Media | Words go in |
-|---|---|---|
-| `seedream-4.5` | IMG | `prompt` |
-| `seedream-4.5-edit` | IMG | `prompt` |
-| `nano-banana-2` | IMG | `prompt` |
-| `nano-banana` | IMG | `prompt` |
-| `nano-banana-edit` | IMG | `prompt` |
-| `nano-banana-2-edit` | IMG | `prompt` |
-| `nano-banana-pro` | IMG | `prompt` |
-| `nano-banana-pro-edit` | IMG | `prompt` |
-| `nano-banana-2-new` | IMG | `prompt` |
-| `nano-banana-2-new-edit` | IMG | `prompt` |
-| `nano-banana-2-official` | IMG | `prompt` |
-| `nano-banana-2-official-edit` | IMG | `prompt` |
-| `seedance-2` | VID | `prompt` |
-| `kling-3.0/standard` | VID | `prompt` |
-| `ltx-2.5-fast` | VID | `prompt` |
-| `ltx-2.5-pro` | VID | `prompt` |
-| `magi-2` | VID | `prompt` |
-| `midjourney-video` | VID | `prompt` |
-| `muse-video-2` | VID | `prompt` |
-| `omni-flash` | VID | `prompt` |
-| `omnihuman-2.0` | VID | `prompt` |
-| `pixverse-v6-max` | VID | `prompt` |
-| `pixverse-v7` | VID | `prompt` |
-| `runway-gen-4.5` | VID | `prompt` |
-| `seedance-1.0-pro` | VID | `prompt` |
-| `seedance-2-fast` | VID | `prompt` |
-| `seedance-2-mini` | VID | `prompt` |
-| `seedance-2.5` | VID | `prompt` |
-| `seedance-2.5-flash` | VID | `prompt` |
-| `seedance-2.6` | VID | `prompt` |
-| `seedance-2.6-flash` | VID | `prompt` |
-| `sync-lipsync-3` | VID | none |
-| `veo3.1-fast-official` | VID | `prompt` |
-| `veo3.1-lite-official` | VID | `prompt` |
-| `veo3.1-quality-official` | VID | `prompt` |
-| `veo3.1-lite` | VID | `prompt` |
-| `vidu-q4` | VID | `prompt` |
-| `wan2.2-image-to-video-fast` | VID | `prompt` |
-| `wan2.2-text-to-video-fast` | VID | `prompt` |
-| `wan2.5-image-to-video` | VID | `prompt` |
-| `wan2.5-text-to-video` | VID | `prompt` |
-| `wan2.6-text-to-video` | VID | `prompt` |
-| `wan2.6-image-to-video` | VID | `prompt` |
-| `wan2.6-video-to-video` | VID | `prompt` |
-| `wan2.7-text-to-video` | VID | `prompt` |
-| `wan2.7-image-to-video` | VID | `prompt` |
-| `wan2.7-reference-to-video` | VID | `prompt` |
-| `wan2.7-edit-video` | VID | `prompt` |
-| `wan3.0-text-to-video` | VID | `prompt` |
-| `wan3.0-image-to-video` | VID | `prompt` |
-| `wan3.0-reference-to-video` | VID | `prompt` |
-| `wan3.0-prime-text-to-video` | VID | `prompt` |
-| `wan3.0-prime-image-to-video` | VID | `prompt` |
-| `wan3.0-prime-reference-to-video` | VID | `prompt` |
-| `wan-animate-replace` | VID | none |
-| `wan-animate-move` | VID | none |
-| `midjourney-variation` | IMG | none |
-| `midjourney-upscale` | IMG | none |
-| `midjourney-reroll` | IMG | none |
-| `midjourney-zoom` | IMG | none |
-| `midjourney-pan` | IMG | none |
-| `midjourney-remix` | IMG | none |
-| `midjourney-describe` | LLM | none |
-| `elevenlabs-v3-tts` | AUD | `text` |
-| `elevenlabs-music` | AUD | `text` |
-| `seed-audio-1.5` | AUD | `prompt` |
-| `seed-audio-1.5-video-dubbing` | AUD | `prompt` |
-| `seed-audio-1.5-video-translation` | VID | none |
-| `upload-and-cover-audio` | AUD | `prompt` |
-| `add-vocals` | AUD | `prompt` |
-| `generate-mashup` | AUD | `prompt` |
-| `minimax-music-2.6` | AUD | `prompt` |
+One TOML per model under `engine_poyo/endpoints/`, written from the model's own page in PoYo's docs
+(https://docs.poyo.ai): 94 for pictures, 93 for video and 28 for sound, and Midjourney's picture description.
 
 A local picture is uploaded to PoYo's storage first and its URL goes into
 `image_urls`; a web address is sent as it is.
@@ -118,17 +45,9 @@ Two suites run: this engine's own tests, and the shared conformance suite
 (`engine-conformance`) that every engine in the fleet must pass. Passing it is
 the gate.
 
-## Before this ships
-
-- [ ] fill in `[pricing]` in each catalogue entry from the provider's page;
-- [ ] prove one real call per endpoint and record it with
-      `engine-mgmt/tools/engine_status.py record`, then `write`;
-- [ ] check the `[general]` block of each entry against the provider's schema —
-      a media key the scaffold could not recognise is a 400 waiting to happen.
-
 ## Scope
 
-Image, video and audio (`engine-mgmt/SCOPE.md`). 3D and chat models are left out.
+Image, video and audio. 3D and chat models are left out.
 
 ## Video models
 
