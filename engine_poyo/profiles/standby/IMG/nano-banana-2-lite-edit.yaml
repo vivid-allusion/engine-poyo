@@ -1,0 +1,8 @@
+platform: poyo
+media_type: image
+endpoint: nano-banana-2-lite-edit
+description: Nano Banana 2 Lite Edit
+parameters:
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls

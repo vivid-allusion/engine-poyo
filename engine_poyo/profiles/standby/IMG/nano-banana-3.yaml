@@ -1,0 +1,13 @@
+platform: poyo
+media_type: image
+endpoint: nano-banana-3
+description: Nano Banana 3
+parameters:
+  size: "auto"
+  resolution: "1K"
+  background: "auto"
+  enable_web_search: false
+  output_format: "png"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
