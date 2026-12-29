@@ -1,0 +1,7 @@
+platform: poyo
+media_type: image
+endpoint: nano-banana
+description: Nano Banana
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls

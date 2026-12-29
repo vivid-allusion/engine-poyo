@@ -1,0 +1,10 @@
+platform: poyo
+media_type: image
+endpoint: nano-banana-2-new-edit
+description: Nano Banana 2 New Edit
+parameters:
+  resolution: "1K"
+  google_search: false
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
