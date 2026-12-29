@@ -1,0 +1,25 @@
+id = "convert-to-wav"
+label = "Suno Convert to WAV"
+category = "AUD"
+platform = "poyo"
+endpoint = "convert-to-wav"
+description = "Suno saves a finished Suno song as a full-quality WAV file."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+
+[params.task_id]
+required = true
+label = "Task ID"
+type = "text"
+note = "Names the finished Suno song: the task id Query Music Detail gives for a Generate Music or Extend Music song."
+
+[params.audio_id]
+required = true
+label = "Audio ID"
+type = "text"
+note = "Names the finished Suno song: the audio id Query Music Detail gives for a Generate Music or Extend Music song."

@@ -83,9 +83,9 @@ def output_urls(data: dict) -> list[str]:
     Suno's files carry ``audio_url`` instead; their ``image_url`` is a cover picture, not a take.
     """
     return [
-        str(f.get("file_url") or f["audio_url"])
+        str(f.get("file_url") or f.get("audio_url") or f["wav_url"])
         for f in data.get("files") or []
-        if isinstance(f, dict) and (f.get("file_url") or f.get("audio_url")) and f.get("file_type") != "other"
+        if isinstance(f, dict) and (f.get("file_url") or f.get("audio_url") or f.get("wav_url")) and f.get("file_type") != "other"
         and (f.get("data") or {}).get("type") != "grid" and not f.get("track_type")
     ]
 
