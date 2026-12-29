@@ -26,11 +26,13 @@ type = "text"
 note = "The audio id of the earlier Suno song to change."
 
 [params.tags]
+required = true
 label = "Tags"
 type = "text"
 note = "Music styles."
 
 [params.title]
+required = true
 label = "Title"
 type = "text"
 note = "Track title."
