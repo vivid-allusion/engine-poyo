@@ -42,7 +42,7 @@ SUBMIT_PATH = "api/generate/submit"
 STATUS_PATH = "api/generate/status/{id}"
 MUSIC_DETAIL_PATH = "api/generate/detail/music?task_id={id}"
 #: Suno tasks are not on the status page, only on Query Music Detail.
-MUSIC_MODELS = frozenset({"generate-music", "generate-sounds"})
+MUSIC_MODELS = frozenset({"generate-music", "generate-sounds", "upload-and-cover-audio"})
 
 
 class Engine:
