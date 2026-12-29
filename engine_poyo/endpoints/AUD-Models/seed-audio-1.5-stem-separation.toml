@@ -1,0 +1,48 @@
+id = "seed-audio-1.5-stem-separation"
+label = "Seed Audio 1.5 Stem Separation"
+category = "AUD"
+platform = "poyo"
+endpoint = "seed-audio-1.5-stem-separation"
+description = "ByteDance Seed Audio 1.5 through PoYo: splits a mixed sound into tracks (by default voices, sound effects and music), each saved as its own sound."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "optional"
+image_url_param = "audio_url"
+required_slots = ["audio_url"]
+slots = ["audio_url"]
+
+[params.output_format]
+label = "Output format"
+type = "select"
+default = "mp3"
+options = [
+  { value = "mp3", label = "mp3" },
+  { value = "wav", label = "wav" },
+  { value = "pcm", label = "pcm" },
+  { value = "ogg_opus", label = "ogg_opus" },
+]
+note = "Audio format. ogg_opus is always 48000 Hz."
+
+[params.sample_rate]
+label = "Sample rate"
+type = "select"
+default = 44100
+options = [
+  { value = 8000, label = "8000" },
+  { value = 16000, label = "16000" },
+  { value = 24000, label = "24000" },
+  { value = 32000, label = "32000" },
+  { value = 44100, label = "44100" },
+  { value = 48000, label = "48000" },
+]
+note = "Sample rate in Hz."
+
+[params.enable_safety_checker]
+label = "Enable safety checker"
+type = "boolean"
+default = true
+note = "Whether to run PoYo's safety check on the sound."

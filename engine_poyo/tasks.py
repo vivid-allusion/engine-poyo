@@ -9,6 +9,7 @@ caller passes its request functions, its emit hook and its timing.
 
 from __future__ import annotations
 
+import re
 import time
 from collections.abc import Callable
 
@@ -85,7 +86,7 @@ def output_urls(data: dict) -> list[str]:
         str(f.get("file_url") or f["audio_url"])
         for f in data.get("files") or []
         if isinstance(f, dict) and (f.get("file_url") or f.get("audio_url")) and f.get("file_type") != "other"
-        and (f.get("data") or {}).get("type") != "grid"
+        and (f.get("data") or {}).get("type") != "grid" and not f.get("track_type")
     ]
 
 
@@ -117,3 +118,18 @@ def split_parts(data: dict) -> list[tuple[str, str]]:
         for name, url in (f.get(key) or {}).items()
         if url
     ]
+
+
+def stem_tracks(data: dict) -> list[tuple[str, str]]:
+    """(track, url) of a Seed Audio stem separation; a repeated track_type is numbered so no track overwrites another."""
+    tracks: list[tuple[str, str]] = []
+    for f in data.get("files") or []:
+        if not (isinstance(f, dict) and f.get("file_url") and f.get("track_type")):
+            continue
+        word = re.sub(r"[^\w-]+", "-", str(f["track_type"])).strip("-") or "track"
+        name, n = word, 1
+        while name in {t for t, _ in tracks}:
+            n += 1
+            name = f"{word}-{n}"
+        tracks.append((name, str(f["file_url"])))
+    return tracks

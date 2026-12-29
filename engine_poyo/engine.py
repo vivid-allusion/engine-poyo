@@ -158,7 +158,7 @@ class Engine:
                             f"{prefix} 💾 Saved: {dest.name}", current=current, total=total, saved_path=dest
                         ),
                     )
-            for name, url in tasks.split_parts(record):
+            for name, url in tasks.split_parts(record) + tasks.stem_tracks(record):
                 saved += self._save_results([url], media_type, f"{stem}-{name}", index, prefix, current, total, rel_dir)
             if not saved:
                 return [
