@@ -23,6 +23,12 @@ PoYo's docs (`api-manual/<series>/<page>.json`).
 | `nano-banana-2-official-edit` | IMG | `prompt` |
 | `seedance-2` | VID | `prompt` |
 | `kling-3.0/standard` | VID | `prompt` |
+| `midjourney-variation` | IMG | none |
+| `midjourney-upscale` | IMG | none |
+| `midjourney-reroll` | IMG | none |
+| `midjourney-zoom` | IMG | none |
+| `midjourney-pan` | IMG | none |
+| `midjourney-remix` | IMG | none |
 | `elevenlabs-v3-tts` | AUD | `text` |
 | `elevenlabs-music` | AUD | `text` |
 

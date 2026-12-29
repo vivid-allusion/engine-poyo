@@ -1,0 +1,44 @@
+id = "midjourney-upscale"
+label = "Midjourney Upscale"
+category = "IMG"
+platform = "poyo"
+endpoint = "midjourney-upscale"
+description = "Midjourney Upscale of one picture of a finished take. Each run returns one picture."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "none"
+
+[params.task_id]
+required = true
+label = "Task_id"
+type = "text"
+note = "The PoYo task id of a finished Midjourney take."
+
+[params.index]
+required = true
+label = "Index"
+type = "integer"
+default = 1
+min = 1
+max = 4
+note = "Which of the four pictures of the take to work on, 1 to 4."
+
+[params.mode]
+label = "Mode"
+type = "select"
+default = "subtle"
+options = [
+  { value = "subtle", label = "subtle" },
+  { value = "creative", label = "creative" },
+]
+note = "Upscale mode."
+
+[params.enable_safety_checker]
+label = "Enable_safety_checker"
+type = "boolean"
+default = true
+note = "Optional safety checker switch. Defaults to true when omitted."

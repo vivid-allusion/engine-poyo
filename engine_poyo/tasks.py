@@ -77,9 +77,10 @@ def await_job(
 
 
 def output_urls(data: dict) -> list[str]:
-    """The finished task's media; a file_type "other" (speech timestamps) is not a take."""
+    """The finished task's media; a file_type "other" (speech timestamps) or a Midjourney "grid" is not a take."""
     return [
         str(f["file_url"])
         for f in data.get("files") or []
         if isinstance(f, dict) and f.get("file_url") and f.get("file_type") != "other"
+        and (f.get("data") or {}).get("type") != "grid"
     ]

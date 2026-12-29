@@ -1,0 +1,25 @@
+id = "midjourney-reroll"
+label = "Midjourney Reroll"
+category = "IMG"
+platform = "poyo"
+endpoint = "midjourney-reroll"
+description = "Midjourney Reroll of a finished take. Each run returns four pictures."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "none"
+
+[params.task_id]
+required = true
+label = "Task_id"
+type = "text"
+note = "The PoYo task id of a finished Midjourney take."
+
+[params.enable_safety_checker]
+label = "Enable_safety_checker"
+type = "boolean"
+default = true
+note = "Optional safety checker switch. Defaults to true when omitted."
