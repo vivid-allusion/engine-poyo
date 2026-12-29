@@ -14,6 +14,7 @@ from engine_poyo import Engine, InputFile  # noqa: E402
 from engine_poyo.catalog import load_catalog  # noqa: E402
 
 PNG = b"\x89PNG\r\n\x1a\n" + b"pixels"
+SVG = b'<?xml version="1.0"?>\n<svg xmlns="http://www.w3.org/2000/svg"/>'
 MP3 = b"ID3\x04\x00\x00\x00\x00\x00\x00" + b"sound"
 
 
@@ -42,6 +43,8 @@ class StandIn:
             def do_GET(self):
                 stand_in.calls.append(("GET", self.path, dict(self.headers), None))
                 if self.path.startswith("/files/"):
+                    if self.path.endswith(".svg"):
+                        return self._send(200, SVG)
                     return self._send(200, MP3 if self.path.endswith(".mp3") else PNG)
                 status = stand_in.statuses.pop(0) if len(stand_in.statuses) > 1 else stand_in.statuses[0]
                 files = [{"file_url": f"{stand_in.url}/files/{name}", "file_type": kind}
@@ -150,3 +153,14 @@ def test_svg_bytes_are_saved_as_svg(data):
     from engine_poyo.outputs import sniff_extension
     assert sniff_extension(data, "image") == ".svg"
     assert sniff_extension(b"<svgs are fun", "image") == ".txt"
+
+
+def test_recraft_sends_its_palette_unchanged_and_saves_svg_as_svg(poyo, tmp_path):
+    palette = [{"r": 255, "g": 183, "b": 77}]
+    background = {"r": 245, "g": 230, "b": 220}
+    poyo.files = [("image", "out.svg")]
+    results = run(poyo, tmp_path, "recraft-v4.1-vector", {"size": "1:1", "colors": palette,
+                                                         "background_color": background})
+    assert poyo.submits()[0]["input"] == {"size": "1:1", "colors": palette, "background_color": background,
+                                          "prompt": "a paper lantern"}
+    assert results[0].path.suffix == ".svg"
