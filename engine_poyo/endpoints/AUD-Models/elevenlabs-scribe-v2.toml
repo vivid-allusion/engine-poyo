@@ -1,0 +1,41 @@
+id = "elevenlabs-scribe-v2"
+label = "ElevenLabs Scribe v2"
+category = "AUD"
+platform = "poyo"
+endpoint = "elevenlabs-scribe-v2"
+description = "ElevenLabs Scribe v2 through PoYo: the words spoken in a sound or video file, saved as a text and as a JSON with timings and speakers."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+image_url_param = "audio_url"
+required_slots = ["audio_url"]
+slots = ["audio_url"]
+
+[params.language_code]
+label = "Language code"
+type = "text"
+default = ""
+note = "ISO 639-1 or 639-3 code of the spoken language. Empty: PoYo detects it."
+
+[params.tag_audio_events]
+label = "Tag audio events"
+type = "boolean"
+default = true
+note = "Mark sounds such as laughter in the transcript."
+
+[params.diarize]
+label = "Tell speakers apart"
+type = "boolean"
+default = true
+note = "Label who speaks each word."
+
+[params.keyterms]
+label = "Key terms"
+type = "text"
+list = true
+default = ""
+note = "Names and rare words to listen for, separated by commas (at most 100, each up to 50 characters)."

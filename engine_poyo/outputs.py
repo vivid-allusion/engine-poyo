@@ -120,6 +120,7 @@ def save_results(
     idx: int,
     *,
     output_format: str = "",
+    ext: str = "",
     on_download: Callable[[], None] | None = None,
     on_saved: Callable[[Path], None] | None = None,
 ) -> list[Path]:
@@ -141,7 +142,7 @@ def save_results(
             continue
         suffix = "" if len(urls) == 1 else f"_{index}"
         base = output_name(stem, idx, suffix)
-        ext = sniff_extension(data, media_type, output_format)
+        ext = ext or sniff_extension(data, media_type, output_format)
         staged = dest_dir / f".{base}{ext}.part"
         final = dest_dir / f"{base}{ext}"
         with open(staged, "wb") as handle:

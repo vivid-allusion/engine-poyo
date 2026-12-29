@@ -108,6 +108,11 @@ def subtitle_files(data: dict) -> list[tuple[str, str]]:
     ]
 
 
+def transcript_url(data: dict) -> str:
+    """Scribe's transcript.json (file_type "other"); empty when PoYo gave none."""
+    return next((str(f["file_url"]) for f in data.get("files") or [] if isinstance(f, dict) and f.get("file_url") and f.get("file_type") == "other"), "")
+
+
 def split_parts(data: dict) -> list[tuple[str, str]]:
     """(part, url) of a Suno split: separate_vocals and stem_split name parts ``<part>_url``; an empty URL is no part."""
     return [

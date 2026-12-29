@@ -21,6 +21,7 @@ an error that will fail every remaining file.
 from __future__ import annotations
 
 import dataclasses
+import json
 import os
 import threading
 import time
@@ -149,6 +150,8 @@ class Engine:
                     f"{prefix} 💾 Saved: {dest.name}", current=current, total=total, saved_path=dest
                 ),
             )
+            if spec.model == "elevenlabs-scribe-v2":
+                saved += self._save_transcript(record, stem, index, prefix, current, total, rel_dir)
             if spec.model in SUBTITLE_MODELS:
                 for name, url in tasks.subtitle_files(record):
                     saved += outputs.save_texts(
@@ -289,6 +292,7 @@ class Engine:
         current: int,
         total: int,
         rel_dir: str,
+        ext: str = "",
     ) -> list[Path]:
         dest_dir = self._output_dir / rel_dir if rel_dir else self._output_dir
 
@@ -309,8 +313,26 @@ class Engine:
             stem,
             index,
             output_format=outputs.clean_format(params.get("output_format") or params.get("format")),
+            ext=ext,
             on_download=lambda: self._emit(f"{prefix} ⬇️  Downloading..."),
             on_saved=on_saved,
+        )
+
+    def _save_transcript(self, record: dict, stem: str, index: int, prefix: str, current: int, total: int, rel_dir: str) -> list[Path]:
+        """Scribe: PoYo's transcript.json as it came, and the text (output.text is cut short when text_truncated)."""
+        url = tasks.transcript_url(record)
+        if not url:
+            return []
+        saved = self._save_results([url], "text", stem, index, prefix, current, total, rel_dir, ext=".json")
+        output = record.get("output") or {}
+        text = output.get("text") or ""
+        if output.get("text_truncated") and saved:
+            text = json.loads(saved[0].read_bytes()).get("text", text)
+        return saved + outputs.save_texts(
+            self._output_dir / rel_dir if rel_dir else self._output_dir, [text], stem, index,
+            on_saved=lambda dest: self._emit(
+                f"{prefix} 💾 Saved: {dest.name}", current=current, total=total, saved_path=dest
+            ),
         )
 
     def _error(
