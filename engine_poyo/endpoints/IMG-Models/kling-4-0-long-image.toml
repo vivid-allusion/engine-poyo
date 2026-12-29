@@ -1,0 +1,47 @@
+id = "kling-4-0-long-image"
+label = "Kling Image 4.0 Long Image"
+category = "IMG"
+platform = "poyo"
+endpoint = "kling-4.0-long-image"
+description = "Kling Image 4.0 Long Image through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+slots = ["style_image_url", "subject_image_url"]
+
+[params.skill]
+label = "Skill"
+type = "select"
+default = "webpage"
+options = [
+  { value = "webpage", label = "webpage" },
+  { value = "ecommerce", label = "ecommerce" },
+]
+note = "Use ecommerce with product pictures."
+
+[params.length]
+label = "Length"
+type = "select"
+default = "medium"
+options = [
+  { value = "short", label = "short" },
+  { value = "medium", label = "medium" },
+  { value = "long", label = "long" },
+]
+note = "Length of the long picture."
+
+[params.resolution]
+label = "Resolution"
+type = "select"
+default = "1K"
+options = [
+  { value = "1K", label = "1K" },
+  { value = "2K", label = "2K" },
+]
+note = "Output resolution."

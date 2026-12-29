@@ -1,0 +1,11 @@
+platform: poyo
+media_type: image
+endpoint: kling-4.0-long-image
+description: Kling Image 4.0 Long Image
+parameters:
+  skill: "webpage"
+  length: "medium"
+  resolution: "1K"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
