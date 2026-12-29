@@ -1,0 +1,73 @@
+id = "add-instrumental"
+label = "Suno Add Instrumental"
+category = "AUD"
+platform = "poyo"
+endpoint = "add-instrumental"
+description = "Suno plays music under his vocal track; the shot's words are the styles. Two songs per task."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "required"
+prompt_param = "tags"
+image_url_param = "upload_url"
+required_slots = ["upload_url"]
+slots = ["upload_url"]
+
+[params.mv]
+label = "Model version"
+type = "select"
+default = "V4_5PLUS"
+options = [
+  { value = "V4_5PLUS", label = "V4_5PLUS" },
+  { value = "V5", label = "V5" },
+  { value = "V5_5", label = "V5_5" },
+  { value = "V6", label = "V6" },
+  { value = "V6_MINI", label = "V6_MINI" },
+  { value = "V6_WILD", label = "V6_WILD" },
+]
+note = "Suno model version."
+
+[params.title]
+required = true
+label = "Title"
+type = "text"
+note = "Track title, up to 80 characters."
+
+[params.negative_tags]
+required = true
+label = "Negative tags"
+type = "text"
+note = "Styles or characteristics to exclude."
+
+[params.vocal_gender]
+label = "Vocal gender"
+type = "select"
+options = [
+  { value = "m", label = "m" },
+  { value = "f", label = "f" },
+]
+note = "Preferred vocal gender. Not guaranteed."
+
+[params.style_weight]
+label = "Style weight"
+type = "number"
+min = 0
+max = 1
+note = "How strongly the style is followed, 0-1."
+
+[params.weirdness_constraint]
+label = "Weirdness"
+type = "number"
+min = 0
+max = 1
+note = "Experimental creativity, 0-1."
+
+[params.audio_weight]
+label = "Audio weight"
+type = "number"
+min = 0
+max = 1
+note = "Weight of audio characteristics, 0-1."
