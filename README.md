@@ -1,6 +1,8 @@
 # engine-poyo
 
 > **Unofficial.** This is an independent, open-source client for PoYo AI's documented API. PoYo AI did not make it and does not endorse or sponsor it, and we are not affiliated with PoYo AI. The engine is named after the service it connects to. PoYo AI and the model names used here belong to their owners. You use PoYo AI with your own account and your own key, under PoYo AI's own terms.
+>
+> PoYo AI is an independent seller of other makers' models, and its terms (dated 23 December 2026) do not say whether it has those makers' permission to sell them. Its privacy policy (dated 10 January 2025) says your prompts and other data may be processed by outside AI model providers solely to carry out your requests, and it does not name those providers.
 
 Engine for **PoYo** (https://poyo.ai): image, video and audio models through
 one key, `POYO_API_KEY`. The uniform interface the Generators call instead of
