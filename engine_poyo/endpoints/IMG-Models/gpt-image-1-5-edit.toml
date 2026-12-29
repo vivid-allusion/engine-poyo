@@ -1,0 +1,34 @@
+id = "gpt-image-1-5-edit"
+label = "GPT Image 1.5 Edit"
+category = "IMG"
+platform = "poyo"
+endpoint = "gpt-image-1.5-edit"
+description = "GPT Image 1.5 Edit through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+
+[params.size]
+label = "Size"
+type = "select"
+default = "1024x1024"
+options = [
+  { value = "1024x1024", label = "1024x1024" },
+  { value = "1024x1536", label = "1024x1536" },
+  { value = "1536x1024", label = "1536x1024" },
+]
+note = "Size of the picture."
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 4
+note = "Number of images to generate (1-4)."

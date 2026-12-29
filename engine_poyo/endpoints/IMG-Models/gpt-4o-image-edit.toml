@@ -1,0 +1,33 @@
+id = "gpt-4o-image-edit"
+label = "GPT-4o Image Edit"
+category = "IMG"
+platform = "poyo"
+endpoint = "gpt-4o-image-edit"
+description = "GPT-4o Image Edit through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+
+[params.size]
+label = "Size"
+type = "select"
+options = [
+  { value = "1:1", label = "1:1" },
+  { value = "2:3", label = "2:3" },
+  { value = "3:2", label = "3:2" },
+]
+note = "Aspect ratio of the picture."
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 4
+note = "Number of images to generate (1-4)."
