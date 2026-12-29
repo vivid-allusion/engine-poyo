@@ -13,7 +13,7 @@ kind = "video"
 prompt = "required"
 image_url_param = "image_urls"
 media_lists = ["image_urls"]
-media_max = { image_urls = 2 }
+media_max = { image_urls = 1 }
 media_min = { image_urls = 1 }
 duration_param_name = "duration"
 
