@@ -1,0 +1,10 @@
+platform: poyo
+media_type: image
+endpoint: qwen-image-3-pro
+description: Qwen Image 3 Pro
+parameters:
+  resolution: "1K"
+  output_format: "png"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls

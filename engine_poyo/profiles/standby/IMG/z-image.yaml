@@ -1,0 +1,9 @@
+platform: poyo
+media_type: image
+endpoint: z-image
+description: Z-Image
+parameters:
+  size: "1:1"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls

@@ -1,0 +1,35 @@
+id = "wan-2-7-image"
+label = "Wan 2.7 Image"
+category = "IMG"
+platform = "poyo"
+endpoint = "wan-2.7-image"
+description = "Wan 2.7 Image through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "required"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+
+[params.size]
+label = "Size"
+type = "select"
+default = "1024x1024"
+options = [
+  { value = "512x512", label = "512x512" },
+  { value = "1024x1024", label = "1024x1024" },
+  { value = "768x1024", label = "768x1024" },
+  { value = "1024x768", label = "1024x768" },
+  { value = "576x1024", label = "576x1024" },
+  { value = "1024x576", label = "1024x576" },
+]
+
+[params.n]
+label = "N"
+type = "integer"
+default = 1
+min = 1
+max = 4

@@ -1,0 +1,11 @@
+platform: poyo
+media_type: image
+endpoint: qwen-image-2.1
+description: Qwen Image 2.1
+parameters:
+  resolution: "1K"
+  output_format: "png"
+  background: "opaque"
+prompt_prefix: ""
+prompt_suffix: ""
+image_url_param: image_urls
