@@ -66,9 +66,10 @@ def build_input(
     """
     warnings: list[str] = []
     payload: dict[str, Any] = {}
+    second_voice = params.get("second_voice")
 
     for key, value in params.items():
-        if key in NON_PAYLOAD_KEYS or key == spec.prompt_param:
+        if key in NON_PAYLOAD_KEYS or key == spec.prompt_param or key == "second_voice":
             continue
         if is_unset(value):
             continue
@@ -83,6 +84,7 @@ def build_input(
     if prompt and not spec.prompt_never:
         payload[spec.prompt_param] = prompt
 
+    _add_speakers(payload, spec, second_voice)
     _add_media(payload, profile, spec, item)
     _add_duration(payload, profile, spec, item, warnings)
     for key, param in spec.params.items():
@@ -91,6 +93,29 @@ def build_input(
                 raise EngineError(f"{spec.model} requires '{key}', and neither the profile nor the catalogue sets it")
             payload[key] = param["default"]
     return payload, warnings
+
+
+def _add_speakers(payload: dict, spec: EndpointSpec, second_voice: Any) -> None:
+    """Two speakers: the words are 'Name: text' lines, the catalogue says how PoYo wants them."""
+    style = (spec.params.get("second_voice") or {}).get("dialogue")
+    if is_unset(second_voice) or second_voice == "none" or not style:
+        return
+    text = payload.get(spec.prompt_param, "")
+    turns = []
+    for line in text.splitlines():
+        if line.strip():
+            name, sep, said = line.partition(":")
+            if not sep:
+                raise EngineError(f"Two speakers need every line as 'Name: what they say', got: {line!r}")
+            turns.append({"speaker_id": name.strip(), "text": said.strip()})
+    names = list(dict.fromkeys(t["speaker_id"] for t in turns))
+    if len(names) != 2:
+        raise EngineError(f"Two speakers need exactly two names, found {len(names)}: {names}")
+    voices = [payload.pop("voice", "Kore"), second_voice]
+    payload["speakers"] = [{"speaker_id": n, "voice": v} for n, v in zip(names, voices)]
+    if style == "turns":
+        del payload[spec.prompt_param]
+        payload["turns"] = turns
 
 
 def is_unset(value: Any) -> bool:
