@@ -23,8 +23,9 @@ note = "Aspect ratio as w:h, for example 1:1 or 16:9."
 [params.version]
 label = "Version"
 type = "select"
-default = "8.2"
+default = "9"
 options = [
+  { value = "9", label = "9" },
   { value = "8.2", label = "8.2" },
   { value = "8.1", label = "8.1" },
   { value = "7", label = "7" },
@@ -81,6 +82,12 @@ label = "Raw"
 type = "boolean"
 default = false
 note = "Raw style."
+
+[params.thinking]
+label = "Thinking"
+type = "boolean"
+default = false
+note = "Let version 9 think before it draws."
 
 [params.enable_safety_checker]
 label = "Enable_safety_checker"

@@ -1,0 +1,51 @@
+id = "image-translator"
+label = "Image Translator"
+category = "IMG"
+platform = "poyo"
+endpoint = "poyo-ai/image-translator"
+description = "Image Translator through PoYo. Translates the text inside one picture into another language."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "image"
+prompt = "none"
+image_url_param = "image_urls"
+media_lists = ["image_urls"]
+required_slots = ["image_urls"]
+
+[params.target_language]
+label = "Translate into"
+type = "select"
+default = "en"
+options = [
+  { value = "en", label = "English" },
+  { value = "zh", label = "Chinese" },
+  { value = "ja", label = "Japanese" },
+  { value = "ko", label = "Korean" },
+  { value = "fr", label = "French" },
+  { value = "de", label = "German" },
+  { value = "es", label = "Spanish" },
+  { value = "pt", label = "Portuguese" },
+  { value = "ru", label = "Russian" },
+]
+note = "Language to translate the text in the picture into."
+
+[params.source_language]
+label = "Language in the picture"
+type = "select"
+default = "auto"
+options = [
+  { value = "auto", label = "Detect it" },
+  { value = "en", label = "English" },
+  { value = "zh", label = "Chinese" },
+  { value = "ja", label = "Japanese" },
+  { value = "ko", label = "Korean" },
+  { value = "fr", label = "French" },
+  { value = "de", label = "German" },
+  { value = "es", label = "Spanish" },
+  { value = "pt", label = "Portuguese" },
+  { value = "ru", label = "Russian" },
+]
+note = "Language of the text in the picture. Detect it lets PoYo work it out."

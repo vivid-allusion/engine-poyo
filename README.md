@@ -9,7 +9,10 @@ one key, `POYO_API_KEY`. The uniform interface the Generators call instead of
 talking to PoYo directly.
 
 One TOML per model under `engine_poyo/endpoints/`, written from the model's own page in PoYo's docs
-(https://docs.poyo.ai): 94 for pictures, 93 for video and 28 for sound, and Midjourney's picture description.
+(https://docs.poyo.ai): 95 for pictures, 93 for video and 28 for sound, and Midjourney's picture description.
+
+`python scripts/refresh_models.py` rewrites the picture TOMLs from PoYo's docs (`--docs DIR` reads a saved copy
+instead of https://docs.poyo.ai). It touches only `IMG-Models`.
 
 A local picture is uploaded to PoYo's storage first and its URL goes into
 `image_urls`; a web address is sent as it is.
