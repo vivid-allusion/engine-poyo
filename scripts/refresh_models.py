@@ -6,8 +6,9 @@
 Each model in a page's model list gets one TOML (pictures in IMG-Models, sound in AUD-Models, video in VID-Models,
 the music text tools stay in LLM-Models); one whose model is gone is deleted. A family whose pages are not in
 the folder is left alone. A TOML that exists keeps its labels, notes, slots and settings; PoYo's page only
-drops what it no longer lists and adds choices. A list that is a front part of the page's list follows the page; any other list is a
-narrowed one and keeps what it has. A flat setting that is part of a nested one (audio_setting.format as format) follows it.
+drops what it no longer lists and adds choices. A list that is a front part of the page's list follows
+the page; any other list is a narrowed one and keeps what it has. A flat setting that is part of a nested
+one (audio_setting.format as format) follows it.
 """
 
 from __future__ import annotations
