@@ -1,0 +1,24 @@
+id = "poyo-ai-video-upscaler"
+label = "Video Upscaler"
+category = "VID"
+platform = "poyo"
+endpoint = "poyo-ai/video-upscaler"
+description = "Video Upscaler through PoYo: enlarges a video."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "none"
+image_url_param = "video_url"
+required_slots = ["video_url"]
+slots = ["video_url"]
+
+[params.scale]
+label = "Scale"
+type = "number"
+default = 2
+min = 1
+max = 4
+note = "How many times larger the output is."

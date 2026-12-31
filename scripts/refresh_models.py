@@ -1,11 +1,11 @@
-"""Write the picture, sound and text model TOMLs from PoYo's docs.
+"""Write the picture, sound, video and text model TOMLs from PoYo's docs.
 
     python scripts/refresh_models.py             # reads https://docs.poyo.ai
     python scripts/refresh_models.py --docs DIR  # reads a saved copy of it
 
-Each model in a page's model list gets one TOML (pictures in IMG-Models, sound in AUD-Models, the music
-text tools stay in LLM-Models); one whose model is gone is deleted. A TOML that
-exists keeps its labels, notes, slots and settings; PoYo's page only drops what it no longer lists and adds
+Each model in a page's model list gets one TOML (pictures in IMG-Models, sound in AUD-Models, video in VID-Models,
+the music text tools stay in LLM-Models); one whose model is gone is deleted. A family whose pages are not in
+the folder is left alone. A TOML that exists keeps its labels, notes, slots and settings; PoYo's page only drops what it no longer lists and adds
 choices. A list that is a front part of the page's list follows the page; any other list is a narrowed one
 and keeps what it has. A flat setting that is part of a nested one (audio_setting.format as format) follows it.
 """
@@ -25,8 +25,9 @@ ENDPOINTS = ROOT / "engine_poyo" / "endpoints"
 IMG = ENDPOINTS / "IMG-Models"
 AUD = ENDPOINTS / "AUD-Models"
 LLM = ENDPOINTS / "LLM-Models"
-# Not this part: video models.
-LEFT_OUT = {"create-music-video", "seed-audio-1.5-video-translation"}
+VID = ENDPOINTS / "VID-Models"
+VIDEO_TOOLS = ["video-translator", "video-background-removal", "video-upscaler"]
+VIDEO_MUSIC = ["music-series/create-music-video", "music-series/seed-audio-1-5-video-translation"]
 LIVE = "https://docs.poyo.ai"
 TOOL = "api-manual/tools-series/image-translator.json"
 PRICE = "unset — take the price from the provider's own pricing page before shipping"
@@ -79,15 +80,17 @@ def choices(s: dict) -> list:
     return [c for c in s.get("enum") or (s.get("items") or {}).get("enum") or [] if c is not None]
 
 
-def update(param: dict, s: dict) -> None:
+def update(param: dict, s: dict, add: bool = True) -> None:
     """Drop what PoYo no longer takes and add its new choices to a setting."""
     page_choices = choices(s)
     if param.get("options") and page_choices:
         page_text = [str(c) for c in page_choices]
         kept = [o for o in param["options"] if str(o["value"]) in page_text]
         have = {str(o["value"]) for o in kept}
-        if have == set(page_text[:len(have)]):
-            kept += [{"value": c, "label": str(c)} for c in page_choices if str(c) not in have]
+        if add and have == set(page_text[:len(have)]):
+            # PoYo takes some choices in both cases (480p, 480P); one case is enough.
+            seen = {h.lower() for h in have}
+            kept += [{"value": c, "label": str(c)} for c in page_choices if str(c).lower() not in seen]
         param["options"] = kept
         if str(param.get("default")) not in [str(o["value"]) for o in kept] and "default" in param:
             param["default"] = next((c for c in [s.get("default")] if str(c) in page_text), kept[0]["value"])
@@ -112,7 +115,7 @@ def new_model(model: str, label: str, keys: dict, category: str = "IMG") -> dict
     """A first TOML for a model, from what its page lists."""
     slug = re.sub(r"[^a-z0-9]+", "-", model.lower()).strip("-")
     words = next((k for k in ("prompt", "text", "content") if k in keys), None)
-    general = {"kind": "audio" if category == "AUD" else "image", "prompt": "required" if words else "none"}
+    general = {"kind": {"AUD": "audio", "VID": "video"}.get(category, "image"), "prompt": "required" if words else "none"}
     if words and words != "prompt":
         general["prompt_param"] = words
     if "image_urls" in keys:
@@ -179,11 +182,12 @@ def write(pages: list, old: dict, folder: Path, category: str) -> dict:
                 for k in list(t.get("params", {})):
                     s = setting(keys, k)
                     if s is not None:
-                        update(t["params"][k], s)
+                        # A video page shared by several models lists choices some of them lack: their lists stay narrowed.
+                        update(t["params"][k], s, category != "VID" or len(ids) == 1)
                     elif not (k == "second_voice" and "speakers" in keys):
                         del t["params"][k]
                 files[old[model]] = toml(t)
-            elif model not in LEFT_OUT:
+            else:
                 t = new_model(model, title if len(ids) == 1 else model, keys, category)
                 files[folder / f"{t['id']}.toml"] = toml(t)
     return files
@@ -198,12 +202,19 @@ def main() -> None:
     else:
         found = set(re.findall(r"/api-manual/([\w./-]+)\.md", read(None, "llms.txt")))
     skip = {"query-music-detail", "music-series/music-webhook"}
+    skip |= set(VIDEO_MUSIC)
     music = sorted(n for n in found if n.startswith("music-series/") and not n.endswith("overview") and n not in skip)
+    video = sorted(n for n in found if re.fullmatch(r"video-series/[\w.-]+", n) and not n.endswith("overview"))
+    video_paths = [f"api-manual/{n}.json" for n in video + [f"tools-series/{t}" for t in VIDEO_TOOLS] + VIDEO_MUSIC] if video else []
     paths = [f"api-manual/{n}.json" for n in sorted(found) if re.fullmatch(r"image-series/[\w.-]+", n) and not n.endswith("overview")] + [TOOL]
     pages, music_pages = [], []
     for p in paths:
         doc = json.loads(read(docs, p))
         pages.append((doc["info"]["title"], *page(doc)))
+    video_pages = []
+    for p in video_paths:
+        doc = json.loads(read(docs, p))
+        video_pages.append((doc["info"]["title"], *page(doc)))
     for n in music:
         doc = json.loads(read(docs, f"api-manual/{n}.json"))
         music_pages.append((doc["info"]["title"], *page(doc)))
@@ -224,6 +235,12 @@ def main() -> None:
                 music_old[endpoint] = f
         old |= music_old
         files |= write(music_pages, music_old, AUD, "AUD")
+    if video_pages:
+        video_old = {}
+        for f in VID.glob("*.toml"):
+            video_old[tomllib.loads(f.read_text(encoding="utf-8"))["endpoint"]] = f
+        old |= video_old
+        files |= write(video_pages, video_old, VID, "VID")
     for f in old.values():
         if f not in files:
             f.unlink()

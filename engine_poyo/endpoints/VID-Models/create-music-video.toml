@@ -1,0 +1,35 @@
+id = "create-music-video"
+label = "Suno Create Music Video"
+category = "VID"
+platform = "poyo"
+endpoint = "create-music-video"
+description = "Suno makes an MP4 music video from a finished Suno song."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "none"
+
+[params.task_id]
+required = true
+label = "Task ID"
+type = "text"
+note = "Names the finished Suno song: the task id Query Music Detail gives for a Generate Music or Extend Music song."
+
+[params.audio_id]
+required = true
+label = "Audio ID"
+type = "text"
+note = "Names the finished Suno song: the audio id Query Music Detail gives for a Generate Music or Extend Music song."
+
+[params.author]
+label = "Author"
+type = "text"
+note = "Author name shown in the video, up to 50 characters."
+
+[params.domain_name]
+label = "Domain name"
+type = "text"
+note = "Domain name shown in the video, up to 50 characters."

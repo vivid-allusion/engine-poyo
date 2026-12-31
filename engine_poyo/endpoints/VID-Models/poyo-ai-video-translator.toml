@@ -1,0 +1,32 @@
+id = "poyo-ai-video-translator"
+label = "Video Translator"
+category = "VID"
+platform = "poyo"
+endpoint = "poyo-ai/video-translator"
+description = "Video Translator through PoYo: dubs the speech of a video into another language."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "none"
+image_url_param = "video_urls"
+required_slots = ["video_urls"]
+slots = ["video_urls"]
+media_lists = ["video_urls"]
+media_max = { video_urls = 1 }
+
+[params.source_language]
+required = true
+label = "Source language"
+type = "text"
+default = "en"
+note = "Spoken language in the source file. auto is not accepted. Common values: en, zh, ja, ko, fr, de, es, pt, ru."
+
+[params.target_language]
+required = true
+label = "Target language"
+type = "text"
+default = "ja"
+note = "Language to translate into. Common values: en, zh, ja, ko, fr, de, es, pt, ru."

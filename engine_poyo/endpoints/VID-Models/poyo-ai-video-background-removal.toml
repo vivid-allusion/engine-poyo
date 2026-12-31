@@ -1,0 +1,55 @@
+id = "poyo-ai-video-background-removal"
+label = "Video Background Removal"
+category = "VID"
+platform = "poyo"
+endpoint = "poyo-ai/video-background-removal"
+description = "Video Background Removal through PoYo: cuts the background out of a video."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "video"
+prompt = "none"
+image_url_param = "video_url"
+required_slots = ["video_url"]
+slots = ["video_url"]
+
+[params.output_container_and_codec]
+label = "Container and codec"
+type = "select"
+options = [
+  { value = "mp4_h265", label = "mp4_h265" },
+  { value = "mp4_h264", label = "mp4_h264" },
+  { value = "webm_vp9", label = "webm_vp9" },
+  { value = "mov_h265", label = "mov_h265" },
+  { value = "mov_proresks", label = "mov_proresks" },
+  { value = "mkv_h265", label = "mkv_h265" },
+  { value = "mkv_h264", label = "mkv_h264" },
+  { value = "mkv_vp9", label = "mkv_vp9" },
+  { value = "gif", label = "gif" },
+]
+note = "Output file format."
+
+[params.preserve_audio]
+label = "Preserve audio"
+type = "boolean"
+note = "Keep the sound of the source video."
+
+[params.background_color]
+label = "Background color"
+type = "select"
+options = [
+  { value = "Transparent", label = "Transparent" },
+  { value = "Black", label = "Black" },
+  { value = "White", label = "White" },
+  { value = "Gray", label = "Gray" },
+  { value = "Red", label = "Red" },
+  { value = "Green", label = "Green" },
+  { value = "Blue", label = "Blue" },
+  { value = "Yellow", label = "Yellow" },
+  { value = "Cyan", label = "Cyan" },
+  { value = "Magenta", label = "Magenta" },
+  { value = "Orange", label = "Orange" },
+]
+note = "Colour put behind the subject."
