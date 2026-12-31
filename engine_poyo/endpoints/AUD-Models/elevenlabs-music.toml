@@ -14,7 +14,6 @@ prompt = "required"
 prompt_param = "text"
 duration_param_name = "duration"
 
-
 [params.duration]
 label = "Duration"
 type = "number"

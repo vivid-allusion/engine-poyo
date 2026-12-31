@@ -1,0 +1,14 @@
+id = "boost-music-style"
+label = "Boost Music Style"
+category = "LLM"
+platform = "poyo"
+endpoint = "boost-music-style"
+description = "A richer music style description from a short one through PoYo. Each run returns the style as a text file."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "text"
+prompt = "required"
+prompt_param = "content"

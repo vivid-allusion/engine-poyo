@@ -91,12 +91,19 @@ def output_urls(data: dict) -> list[str]:
 
 
 def output_texts(data: dict) -> list[str]:
-    """The finished task's text entries (a description comes as text, not a file)."""
-    return [
-        str(f["data"]["text"])
-        for f in data.get("files") or []
-        if isinstance(f, dict) and f.get("file_type") == "text" and isinstance((f.get("data") or {}).get("text"), str)
-    ]
+    """The finished task's text entries (a description comes as text, not a file).
+
+    The music text tools answer on Query Music Detail as text, style or timestampe_lyrics (PoYo's spelling).
+    """
+    out = []
+    for f in data.get("files") or []:
+        if not isinstance(f, dict):
+            continue
+        if f.get("file_type") == "text" and isinstance((f.get("data") or {}).get("text"), str):
+            out.append(str(f["data"]["text"]))
+        else:
+            out += [f[k] for k in ("text", "style", "timestampe_lyrics") if isinstance(f.get(k), str)]
+    return out
 
 
 def subtitle_files(data: dict) -> list[tuple[str, str]]:

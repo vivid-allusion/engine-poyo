@@ -1,12 +1,13 @@
-"""Write the picture model TOMLs from PoYo's docs.
+"""Write the picture, sound and text model TOMLs from PoYo's docs.
 
     python scripts/refresh_models.py             # reads https://docs.poyo.ai
     python scripts/refresh_models.py --docs DIR  # reads a saved copy of it
 
-Each model in a page's model list gets one TOML in IMG-Models; one whose model is gone is deleted. A TOML that
+Each model in a page's model list gets one TOML (pictures in IMG-Models, sound in AUD-Models, the music
+text tools stay in LLM-Models); one whose model is gone is deleted. A TOML that
 exists keeps its labels, notes, slots and settings; PoYo's page only drops what it no longer lists and adds
 choices. A list that is a front part of the page's list follows the page; any other list is a narrowed one
-and keeps what it has.
+and keeps what it has. A flat setting that is part of a nested one (audio_setting.format as format) follows it.
 """
 
 from __future__ import annotations
@@ -22,6 +23,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ENDPOINTS = ROOT / "engine_poyo" / "endpoints"
 IMG = ENDPOINTS / "IMG-Models"
+AUD = ENDPOINTS / "AUD-Models"
+LLM = ENDPOINTS / "LLM-Models"
+# Not this part: video models, and the music tools that come later.
+LEFT_OUT = {"create-music-video", "seed-audio-1.5-video-translation", "generate-midi", "generate-music-cover",
+            "generate-persona", "suno-voice-validate", "suno-voice-generate", "suno-voice-regenerate", "suno-voice-check"}
 LIVE = "https://docs.poyo.ai"
 TOOL = "api-manual/tools-series/image-translator.json"
 PRICE = "unset — take the price from the provider's own pricing page before shipping"
@@ -64,12 +70,14 @@ def page(doc: dict) -> tuple[list[str], dict]:
             for n in node.get(part) or []:
                 walk(n)
 
-    walk(doc["components"]["schemas"]["SubmitRequest"])
+    schemas = doc.get("components", {}).get("schemas", {})
+    if "SubmitRequest" in schemas or "Request" in schemas:
+        walk(schemas.get("SubmitRequest") or schemas["Request"])
     return list(dict.fromkeys(ids)), keys
 
 
 def choices(s: dict) -> list:
-    return s.get("enum") or (s.get("items") or {}).get("enum") or []
+    return [c for c in s.get("enum") or (s.get("items") or {}).get("enum") or [] if c is not None]
 
 
 def update(param: dict, s: dict) -> None:
@@ -90,15 +98,29 @@ def update(param: dict, s: dict) -> None:
         param["max"] = min(param["max"], s["maximum"])
 
 
-def new_model(model: str, label: str, keys: dict) -> dict:
+def setting(keys: dict, k: str) -> dict | None:
+    """A page's setting, or the part of a nested one that k names (format or audio_setting_format)."""
+    if k in keys:
+        return keys[k]
+    for outer, s in keys.items():
+        for sub, v in (s.get("properties") or {}).items():
+            if k in (sub, f"{outer}_{sub}"):
+                return v
+    return None
+
+
+def new_model(model: str, label: str, keys: dict, category: str = "IMG") -> dict:
     """A first TOML for a model, from what its page lists."""
     slug = re.sub(r"[^a-z0-9]+", "-", model.lower()).strip("-")
-    general = {"kind": "image", "prompt": "required" if "prompt" in keys else "none"}
+    words = next((k for k in ("prompt", "text", "content") if k in keys), None)
+    general = {"kind": "audio" if category == "AUD" else "image", "prompt": "required" if words else "none"}
+    if words and words != "prompt":
+        general["prompt_param"] = words
     if "image_urls" in keys:
         general |= {"image_url_param": "image_urls", "media_lists": ["image_urls"]}
     params = {}
     for k, s in keys.items():
-        if k in ("prompt", "image_urls"):
+        if k in (words, "image_urls"):
             continue
         kind = "select" if choices(s) else {"integer": "integer", "number": "number", "boolean": "boolean"}.get(s.get("type"), "text")
         p = {"label": k.replace("_", " ").capitalize(), "type": kind}
@@ -112,7 +134,7 @@ def new_model(model: str, label: str, keys: dict) -> dict:
         if s.get("description"):
             p["note"] = s["description"]
         params[k] = p
-    out = {"id": slug, "label": label, "category": "IMG", "platform": "poyo", "endpoint": model,
+    out = {"id": slug, "label": label, "category": category, "platform": "poyo", "endpoint": model,
            "description": f"{label} through PoYo.", "pricing": {"note": PRICE}, "general": general}
     return out | ({"params": params} if params else {})
 
@@ -126,6 +148,10 @@ def toml(t: dict) -> str:
         if name and any(not isinstance(v, dict) for v in d.values()):
             out += ["", f"[{name}]"]
         for k, v in d.items():
+            if isinstance(v, dict) and name not in ("", "params"):
+                inline = ", ".join(f"{a} = {value(b)}" for a, b in v.items())
+                out.append(f"{k} = {{ {inline} }}")
+                continue
             if isinstance(v, dict):
                 continue
             if v and isinstance(v, list) and isinstance(v[0], dict):
@@ -134,7 +160,7 @@ def toml(t: dict) -> str:
             else:
                 out.append(f"{k} = {value(v)}")
         for k, v in d.items():
-            if isinstance(v, dict):
+            if isinstance(v, dict) and name in ("", "params"):
                 table(f"{name}.{k}" if name else k, v, out)
 
     out: list[str] = []
@@ -142,48 +168,67 @@ def toml(t: dict) -> str:
     return "\n".join(out) + "\n"
 
 
+def write(pages: list, old: dict, folder: Path, category: str) -> dict:
+    """The TOML text of each model on these pages: kept ones updated, new ones made, in folder."""
+    files = {}
+    for title, ids, keys in pages:
+        for model in ids:
+            if model in old:
+                t = tomllib.loads(old[model].read_text(encoding="utf-8"))
+                for k in list(t.get("params", {})):
+                    s = setting(keys, k)
+                    if s is not None:
+                        update(t["params"][k], s)
+                    elif not (k == "second_voice" and "speakers" in keys):
+                        del t["params"][k]
+                files[old[model]] = toml(t)
+            elif model not in LEFT_OUT:
+                t = new_model(model, title if len(ids) == 1 else model, keys, category)
+                files[folder / f"{t['id']}.toml"] = toml(t)
+    return files
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--docs", type=Path, metavar="DIR", help="folder holding a saved copy of docs.poyo.ai")
     docs = parser.parse_args().docs
     if docs:
-        names = sorted(p.stem for p in (docs / "api-manual/image-series").glob("*.json"))
+        found = {p.relative_to(docs / "api-manual").with_suffix("").as_posix() for p in (docs / "api-manual").rglob("*.json")}
     else:
-        names = sorted(set(re.findall(r"/api-manual/image-series/([\w.-]+)\.md", read(None, "llms.txt"))) - {"overview"})
-    paths = [f"api-manual/image-series/{n}.json" for n in names] + [TOOL]
-    pages = []
+        found = set(re.findall(r"/api-manual/([\w./-]+)\.md", read(None, "llms.txt")))
+    skip = {"query-music-detail", "music-series/music-webhook"}
+    music = sorted(n for n in found if n.startswith("music-series/") and not n.endswith("overview") and n not in skip)
+    paths = [f"api-manual/{n}.json" for n in sorted(found) if re.fullmatch(r"image-series/[\w.-]+", n) and not n.endswith("overview")] + [TOOL]
+    pages, music_pages = [], []
     for p in paths:
         doc = json.loads(read(docs, p))
         pages.append((doc["info"]["title"], *page(doc)))
+    for n in music:
+        doc = json.loads(read(docs, f"api-manual/{n}.json"))
+        music_pages.append((doc["info"]["title"], *page(doc)))
     # Pictures that stay in another folder (Midjourney Describe) are not written here.
     elsewhere = {tomllib.loads(f.read_text(encoding="utf-8"))["endpoint"] for f in ENDPOINTS.glob("*/*.toml") if f.parent != IMG}
     old = {}
     for f in IMG.glob("*.toml"):
         old[tomllib.loads(f.read_text(encoding="utf-8"))["endpoint"]] = f
-    files = {}
-    for title, ids, keys in pages:
-        for model in ids:
-            if model in elsewhere:
-                continue
-            if model in old:
-                t = tomllib.loads(old[model].read_text(encoding="utf-8"))
-                for k in list(t.get("params", {})):
-                    if k in keys:
-                        update(t["params"][k], keys[k])
-                    else:
-                        del t["params"][k]
-                files[old[model]] = toml(t)
-            else:
-                t = new_model(model, title if len(ids) == 1 else model, keys)
-                files[IMG / f"{t['id']}.toml"] = toml(t)
+    files = write([(t, [m for m in ids if m not in elsewhere], k) for t, ids, k in pages], old, IMG, "IMG")
     if not files:
         sys.exit("no picture models found; nothing changed")
+    if music_pages:
+        pictures = {m for _, ids, _ in pages for m in ids}
+        music_old = {}
+        for f in [*AUD.glob("*.toml"), *LLM.glob("*.toml")]:
+            endpoint = tomllib.loads(f.read_text(encoding="utf-8"))["endpoint"]
+            if endpoint not in pictures:
+                music_old[endpoint] = f
+        old |= music_old
+        files |= write(music_pages, music_old, AUD, "AUD")
     for f in old.values():
         if f not in files:
             f.unlink()
     for f, text in files.items():
         f.write_text(text, encoding="utf-8", newline="\n")
-    print(f"{len(files)} IMG models written")
+    print(f"{len(files)} models written")
 
 
 if __name__ == "__main__":

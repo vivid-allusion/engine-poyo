@@ -1,0 +1,13 @@
+id = "generate-lyrics"
+label = "Generate Lyrics"
+category = "LLM"
+platform = "poyo"
+endpoint = "generate-lyrics"
+description = "Song lyrics from a theme or description through PoYo. Each run returns the lyrics as text files."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "text"
+prompt = "required"
