@@ -1,0 +1,54 @@
+id = "generate-persona"
+label = "PoYo AI - Generate Persona API"
+category = "AUD"
+platform = "poyo"
+endpoint = "generate-persona"
+description = "PoYo AI - Generate Persona API through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+
+[params.task_id]
+label = "Task id"
+type = "text"
+required = true
+note = "Unique identifier of a completed Generate Music or Extend Music task."
+
+[params.audio_id]
+label = "Audio id"
+type = "text"
+required = true
+note = "Unique identifier of the audio track to create Persona for.\n\nThis ID is returned in the callback data after music generation completes."
+
+[params.name]
+label = "Name"
+type = "text"
+required = true
+note = "Descriptive name for the persona.\n\nShould capture the musical style or character of the persona."
+
+[params.description]
+label = "Description"
+type = "text"
+required = true
+note = "Detailed description of the Persona's musical characteristics, style, and personality.\n\nInclude details about genre, mood, instrumentation, vocal style, and any unique characteristics."
+
+[params.vocal_start]
+label = "Vocal start"
+type = "number"
+min = 0
+note = "Start of a 10-30 second segment; requires vocal_end."
+
+[params.vocal_end]
+label = "Vocal end"
+type = "number"
+min = 0
+note = "End of the segment; requires vocal_start, must be greater than vocal_start, and must make the selected range 10-30 seconds."
+
+[params.style]
+label = "Style"
+type = "text"
+note = "Optional intended persona style."

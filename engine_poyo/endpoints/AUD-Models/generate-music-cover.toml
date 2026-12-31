@@ -1,0 +1,19 @@
+id = "generate-music-cover"
+label = "PoYo AI - Generate Music Cover API"
+category = "AUD"
+platform = "poyo"
+endpoint = "generate-music-cover"
+description = "PoYo AI - Generate Music Cover API through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+
+[params.task_id]
+label = "Task id"
+type = "text"
+required = true
+note = "Original music task ID.\n\nShould be the task_id returned by the music generation interface."

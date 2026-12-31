@@ -9,6 +9,7 @@ caller passes its request functions, its emit hook and its timing.
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from collections.abc import Callable
@@ -93,7 +94,7 @@ def output_urls(data: dict) -> list[str]:
 def output_texts(data: dict) -> list[str]:
     """The finished task's text entries (a description comes as text, not a file).
 
-    The music text tools answer on Query Music Detail as text, style or timestampe_lyrics (PoYo's spelling).
+    The music text tools answer on Query Music Detail as text, style, timestampe_lyrics (PoYo's spelling) or persona_id.
     """
     out = []
     for f in data.get("files") or []:
@@ -102,8 +103,18 @@ def output_texts(data: dict) -> list[str]:
         if f.get("file_type") == "text" and isinstance((f.get("data") or {}).get("text"), str):
             out.append(str(f["data"]["text"]))
         else:
-            out += [f[k] for k in ("text", "style", "timestampe_lyrics") if isinstance(f.get(k), str)]
+            out += [f[k] for k in ("text", "style", "timestampe_lyrics", "persona_id") if isinstance(f.get(k), str)]
     return out
+
+
+def cover_urls(data: dict) -> list[str]:
+    """Generate Music Cover's pictures, nested in files[0].generate_cover."""
+    return [str(c["file_url"]) for f in data.get("files") or [] if isinstance(f, dict) for c in f.get("generate_cover") or [] if c.get("file_url")]
+
+
+def midi_texts(data: dict) -> list[str]:
+    """Generate MIDI's midi_data object (files[0]) as JSON text."""
+    return [json.dumps(f["midi_data"], ensure_ascii=False) for f in (data.get("files") or [])[:1] if isinstance(f, dict) and "midi_data" in f]
 
 
 def subtitle_files(data: dict) -> list[tuple[str, str]]:

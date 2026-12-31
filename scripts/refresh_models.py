@@ -26,8 +26,8 @@ IMG = ENDPOINTS / "IMG-Models"
 AUD = ENDPOINTS / "AUD-Models"
 LLM = ENDPOINTS / "LLM-Models"
 # Not this part: video models, and the music tools that come later.
-LEFT_OUT = {"create-music-video", "seed-audio-1.5-video-translation", "generate-midi", "generate-music-cover",
-            "generate-persona", "suno-voice-validate", "suno-voice-generate", "suno-voice-regenerate", "suno-voice-check"}
+LEFT_OUT = {"create-music-video", "seed-audio-1.5-video-translation",
+            "suno-voice-validate", "suno-voice-generate", "suno-voice-regenerate", "suno-voice-check"}
 LIVE = "https://docs.poyo.ai"
 TOOL = "api-manual/tools-series/image-translator.json"
 PRICE = "unset — take the price from the provider's own pricing page before shipping"
@@ -53,7 +53,7 @@ def page(doc: dict) -> tuple[list[str], dict]:
     def settings(node):
         node = schema(doc, node)
         for k, v in (node.get("properties") or {}).items():
-            keys.setdefault(k, schema(doc, v))
+            keys.setdefault(k, schema(doc, v) | ({"x-required": True} if k in node.get("required", []) else {}))
         for part in ("oneOf", "anyOf", "allOf"):
             for n in node.get(part) or []:
                 settings(n)
@@ -124,6 +124,8 @@ def new_model(model: str, label: str, keys: dict, category: str = "IMG") -> dict
             continue
         kind = "select" if choices(s) else {"integer": "integer", "number": "number", "boolean": "boolean"}.get(s.get("type"), "text")
         p = {"label": k.replace("_", " ").capitalize(), "type": kind}
+        if s.get("x-required"):
+            p["required"] = True
         if "default" in s:
             p["default"] = s["default"]
         if choices(s):

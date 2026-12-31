@@ -1,0 +1,19 @@
+id = "generate-midi"
+label = "Generate MIDI"
+category = "AUD"
+platform = "poyo"
+endpoint = "generate-midi"
+description = "Generate MIDI through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+
+[params.task_id]
+label = "Task id"
+type = "text"
+required = true
+note = "`task_id` of a finished Separate Vocals or Stem Split task that belongs to your account."
