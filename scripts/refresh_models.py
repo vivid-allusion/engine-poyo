@@ -25,9 +25,8 @@ ENDPOINTS = ROOT / "engine_poyo" / "endpoints"
 IMG = ENDPOINTS / "IMG-Models"
 AUD = ENDPOINTS / "AUD-Models"
 LLM = ENDPOINTS / "LLM-Models"
-# Not this part: video models, and the music tools that come later.
-LEFT_OUT = {"create-music-video", "seed-audio-1.5-video-translation",
-            "suno-voice-validate", "suno-voice-generate", "suno-voice-regenerate", "suno-voice-check"}
+# Not this part: video models.
+LEFT_OUT = {"create-music-video", "seed-audio-1.5-video-translation"}
 LIVE = "https://docs.poyo.ai"
 TOOL = "api-manual/tools-series/image-translator.json"
 PRICE = "unset — take the price from the provider's own pricing page before shipping"

@@ -1,0 +1,19 @@
+id = "suno-voice-check"
+label = "PoYo Suno Voice Check API"
+category = "AUD"
+platform = "poyo"
+endpoint = "suno-voice-check"
+description = "PoYo Suno Voice Check API through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+
+[params.task_id]
+label = "Task id"
+type = "text"
+required = true
+note = "Task ID returned by Generate Voice."

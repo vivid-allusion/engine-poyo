@@ -109,6 +109,8 @@ def build_input(
             payload[key] = param["default"]
     if spec.model == "generate-persona" and ("vocal_start" in payload) != ("vocal_end" in payload):
         raise EngineError("generate-persona: vocal_start and vocal_end go together")
+    if spec.model == "suno-voice-validate" and not payload["vocal_start_s"] < payload["vocal_end_s"]:
+        raise EngineError("suno-voice-validate: vocal_start_s must be below vocal_end_s")
     if spec.model == "replace-section" and not payload["infill_end_s"] - payload["infill_start_s"] >= 10:
         raise EngineError("replace-section: the part to redo must end at least 10 seconds after it starts")
     return payload, warnings

@@ -1,0 +1,46 @@
+id = "suno-voice-generate"
+label = "PoYo Suno Voice Generate API"
+category = "AUD"
+platform = "poyo"
+endpoint = "suno-voice-generate"
+description = "PoYo Suno Voice Generate API through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+
+[params.task_id]
+label = "Task id"
+type = "text"
+required = true
+note = "Task ID returned by Validate Voice or Regenerate Voice Phrase."
+
+[params.verify_url]
+label = "Verify url"
+type = "text"
+required = true
+
+[params.voice_name]
+label = "Voice name"
+type = "text"
+
+[params.description]
+label = "Description"
+type = "text"
+
+[params.style]
+label = "Style"
+type = "text"
+
+[params.singer_skill_level]
+label = "Singer skill level"
+type = "select"
+options = [
+  { value = "beginner", label = "beginner" },
+  { value = "intermediate", label = "intermediate" },
+  { value = "advanced", label = "advanced" },
+  { value = "professional", label = "professional" },
+]

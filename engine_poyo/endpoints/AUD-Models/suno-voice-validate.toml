@@ -1,0 +1,49 @@
+id = "suno-voice-validate"
+label = "PoYo Suno Voice Validate API"
+category = "AUD"
+platform = "poyo"
+endpoint = "suno-voice-validate"
+description = "PoYo Suno Voice Validate API through PoYo."
+
+[pricing]
+note = "unset — take the price from the provider's own pricing page before shipping"
+
+[general]
+kind = "audio"
+prompt = "none"
+
+[params.voice_url]
+label = "Voice url"
+type = "text"
+required = true
+
+[params.vocal_start_s]
+label = "Vocal start s"
+type = "integer"
+required = true
+min = 0
+note = "Start time in seconds; must be less than vocal_end_s."
+
+[params.vocal_end_s]
+label = "Vocal end s"
+type = "integer"
+required = true
+min = 1
+note = "End time in seconds; must be greater than vocal_start_s."
+
+[params.language]
+label = "Language"
+type = "select"
+default = "en"
+options = [
+  { value = "en", label = "en" },
+  { value = "zh", label = "zh" },
+  { value = "es", label = "es" },
+  { value = "fr", label = "fr" },
+  { value = "pt", label = "pt" },
+  { value = "de", label = "de" },
+  { value = "ja", label = "ja" },
+  { value = "ko", label = "ko" },
+  { value = "hi", label = "hi" },
+  { value = "ru", label = "ru" },
+]

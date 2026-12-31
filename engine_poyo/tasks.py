@@ -94,7 +94,8 @@ def output_urls(data: dict) -> list[str]:
 def output_texts(data: dict) -> list[str]:
     """The finished task's text entries (a description comes as text, not a file).
 
-    The music text tools answer on Query Music Detail as text, style, timestampe_lyrics (PoYo's spelling) or persona_id.
+    The music text tools answer on Query Music Detail as text, style, timestampe_lyrics (PoYo's spelling), persona_id,
+    validate_info, voice_id or is_available.
     """
     out = []
     for f in data.get("files") or []:
@@ -103,7 +104,9 @@ def output_texts(data: dict) -> list[str]:
         if f.get("file_type") == "text" and isinstance((f.get("data") or {}).get("text"), str):
             out.append(str(f["data"]["text"]))
         else:
-            out += [f[k] for k in ("text", "style", "timestampe_lyrics", "persona_id") if isinstance(f.get(k), str)]
+            out += [f[k] for k in ("text", "style", "timestampe_lyrics", "persona_id", "validate_info", "voice_id") if isinstance(f.get(k), str)]
+            if isinstance(f.get("is_available"), bool):
+                out.append("available" if f["is_available"] else "not available")
     return out
 
 
